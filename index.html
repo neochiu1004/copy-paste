@@ -31,15 +31,16 @@
 <body class="bg-surface text-on-surface h-[100dvh] w-full flex flex-col overflow-hidden antialiased select-none">
 
     <!-- 1. 極簡頂部列：僅留品牌識別與折疊選單 -->
-    <header class="flex-none flex justify-between items-center px-5 py-3 pt-[max(env(safe-area-inset-top),0.75rem)] bg-surface border-b border-outline-variant/20 z-30">
+    <header class="app-header flex-none flex justify-between items-center px-5 py-3 pt-[max(env(safe-area-inset-top),0.75rem)] bg-surface z-30">
         <div class="flex items-center gap-2.5">
+            <span class="brand-mark" aria-hidden="true"></span>
             <span class="text-lg font-bold tracking-tight text-on-surface">ClipFlow</span>
             <span id="offline-dot" title="離線" class="hidden w-2 h-2 rounded-full bg-amber-500"></span>
         </div>
 
         <!-- 次要功能全數折疊於此 -->
         <div class="relative">
-            <button id="menu-trigger" aria-label="更多選項" onclick="toggleMoreMenu(event)" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+            <button id="menu-trigger" aria-label="更多選項" onclick="toggleMoreMenu(event)" class="menu-trigger w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
                 <span class="material-symbols-outlined text-[20px]">more_horiz</span>
             </button>
             <div id="more-menu" class="hidden absolute right-0 mt-1.5 w-44 bg-surface-container-lowest rounded-2xl shadow-lg border border-outline-variant/30 py-1.5 z-50 text-sm">
@@ -58,7 +59,7 @@
     </header>
 
     <!-- 2. 分類膠囊列 -->
-    <nav aria-label="分類切換" class="flex-none w-full px-5 py-2.5 bg-surface border-b border-outline-variant/15">
+    <nav aria-label="分類切換" class="category-nav flex-none w-full px-5 py-2.5 bg-surface">
         <div id="group-tabs-container" class="flex overflow-x-auto hide-scrollbar gap-2 items-center"></div>
     </nav>
 
@@ -67,13 +68,13 @@
         <div class="max-w-5xl mx-auto flex flex-col gap-6">
             
             <!-- 首屏唯一主動作：貼上或輸入即建立 -->
-            <form id="quick-add-form" onsubmit="handleQuickSubmit(event)" class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant/40 focus-within:border-primary rounded-2xl px-4 py-2.5 shadow-2xs transition-colors">
+            <form id="quick-add-form" onsubmit="handleQuickSubmit(event)" class="quick-add flex items-center gap-2 bg-surface-container-lowest border border-outline-variant/40 focus-within:border-primary rounded-2xl px-4 py-2.5 shadow-2xs transition-colors">
                 <input 
                     id="quick-input" 
                     type="text" 
                     autocomplete="off"
                     aria-label="貼上或輸入內容"
-                    placeholder="貼上文字、網址，或輸入新筆記..." 
+                    placeholder="貼上或輸入內容"
                     class="flex-1 bg-transparent outline-none text-base text-on-surface placeholder:text-on-surface-variant/50 select-text"
                 />
                 <button type="button" onclick="pasteFromClipboard()" aria-label="從剪貼簿貼上" class="p-2 rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors flex items-center justify-center">
@@ -235,7 +236,6 @@
                         class="flex-none px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors flex items-center gap-1.5 ${
                             active ? 'bg-on-surface text-surface' : 'text-on-surface-variant hover:bg-surface-container'
                         }">
-                        <span>${escapeHTML(t.icon)}</span>
                         <span>${escapeHTML(t.name)}</span>
                     </button>
                 `;
