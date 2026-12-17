@@ -26,6 +26,17 @@
             100% { background-color: transparent; }
         }
         .copy-flash { animation: pulseFlash 0.35s ease-out; }
+        .fab-add { position: fixed; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.5rem, env(safe-area-inset-bottom)); z-index: 60; display: inline-flex; align-items: center; gap: .35rem; padding: .8rem 1.25rem; border-radius: 999px; background: #007aff; color: #fff; font-size: .95rem; font-weight: 600; box-shadow: 0 6px 20px rgba(0,122,255,.35); transition: transform .15s ease, opacity .15s ease; }
+        .fab-add:active { transform: scale(.96); }
+        .card-actions { display: flex; align-items: center; gap: .25rem; align-self: flex-end; margin-top: .5rem; padding-top: .25rem; }
+        .card-actions button { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: .6rem; color: #6e6e73; background: #f5f5f3; }
+        .card-actions button:active { background: #e6e6e3; }
+        .hint-bar { display: flex; align-items: center; gap: .75rem; padding: .65rem .9rem; border-radius: .9rem; background: #e5f1ff; color: #003d73; font-size: .83rem; line-height: 1.45; }
+        .hint-bar button { flex: none; font-weight: 700; color: #007aff; padding: .2rem .4rem; }
+        .empty-state { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: 3rem 1.5rem; border: 1.5px dashed #d2d2d7; border-radius: 1.25rem; text-align: center; color: #6e6e73; }
+        .empty-state .empty-title { font-size: 1rem; font-weight: 600; color: #1d1d1f; }
+        .empty-add-btn { margin-top: .4rem; display: inline-flex; align-items: center; gap: .35rem; padding: .65rem 1.2rem; border-radius: 999px; background: #007aff; color: #fff; font-size: .9rem; font-weight: 600; }
+        .field-label { display: block; font-size: .8rem; font-weight: 600; color: #6e6e73; margin-bottom: .35rem; }
     </style>
 </head>
 <body class="bg-surface text-on-surface h-[100dvh] w-full flex flex-col overflow-hidden antialiased select-none">
@@ -74,7 +85,7 @@
                     type="text" 
                     autocomplete="off"
                     aria-label="貼上或輸入內容"
-                    placeholder="貼上或輸入內容"
+                    placeholder="快速貼上或輸入，按 Enter 儲存"
                     class="flex-1 bg-transparent outline-none text-base text-on-surface placeholder:text-on-surface-variant/50 select-text"
                 />
                 <button type="button" onclick="pasteFromClipboard()" aria-label="從剪貼簿貼上" class="p-2 rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors flex items-center justify-center">
@@ -85,14 +96,25 @@
                 </button>
             </form>
 
+            <!-- 首次使用提示（看過即不再顯示） -->
+            <div id="hint-bar" class="hint-bar" style="display:none">
+                <span>點卡片即可複製；左滑刪除；卡片右下角 ✎ 可編輯標題與內容。右下角「＋ 新增」可先填標題再存。</span>
+                <button type="button" onclick="dismissHint()">知道了</button>
+            </div>
+
             <!-- 剪貼卡片網格 -->
-            <div id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pb-16"></div>
+            <div id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" style="padding-bottom:6.5rem"></div>
         </div>
     </main>
 
+    <!-- 明確的新增入口 -->
+    <button type="button" class="fab-add" onclick="openAddModal()" aria-label="新增內容">
+        <span class="material-symbols-outlined" style="font-size:20px">add</span>新增
+    </button>
+
     <!-- 輕量編輯 / 管理抽屜視窗 -->
     <div id="modal-backdrop" onclick="if(event.target===this) closeModal()" class="fixed inset-0 bg-black/30 backdrop-blur-[2px] z-[100] hidden items-center justify-center p-4">
-        <div id="modal-content" class="bg-surface-container-lowest rounded-3xl w-full max-w-md shadow-xl border border-outline-variant/20 p-6 flex flex-col gap-4"></div>
+        <div id="modal-content" class="bg-surface-container-lowest rounded-3xl w-full max-w-md shadow-xl border border-outline-variant/20 p-6 flex flex-col gap-4" style="max-height:calc(100dvh - 2rem);overflow-y:auto"></div>
     </div>
 
     <!-- 極簡回饋 Toast（支援復原） -->
@@ -247,6 +269,19 @@
             const slots = clipboardData[currentThemeId] || [];
             container.innerHTML = '';
 
+            if (slots.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <span class="material-symbols-outlined" style="font-size:40px">content_paste</span>
+                        <div class="empty-title">這個分類還沒有內容</div>
+                        <div>按「＋ 新增」先填標題再貼上內容，<br>或用上方輸入框快速儲存。</div>
+                        <button type="button" class="empty-add-btn" onclick="openAddModal()">
+                            <span class="material-symbols-outlined" style="font-size:18px">add</span>新增內容
+                        </button>
+                    </div>`;
+                return;
+            }
+
             slots.forEach((item, index) => {
                 const isUrl = item.type === 'url' || isValidURL(item.text);
                 const isImage = item.type === 'image' || !!item.imageId;
@@ -288,14 +323,14 @@
                     `;
                 }
 
-                // 懸浮操作（僅編輯與刪除，平時隱藏維持畫面極致乾淨）
+                // 編輯與刪除固定顯示（觸控裝置沒有 hover，藏起來就找不到）
                 const hoverActions = `
-                    <div class="opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center gap-1 self-end mt-2 pt-1">
-                        <button onclick="event.stopPropagation(); openEditCardModal(${index})" aria-label="編輯" class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
-                            <span class="material-symbols-outlined text-[16px]">edit</span>
+                    <div class="card-actions">
+                        <button onclick="event.stopPropagation(); openEditCardModal(${index})" aria-label="編輯標題與內容" title="編輯">
+                            <span class="material-symbols-outlined" style="font-size:17px">edit</span>
                         </button>
-                        <button onclick="event.stopPropagation(); deleteCard(${index})" aria-label="刪除" class="p-1 rounded-lg text-on-surface-variant hover:text-error hover:bg-error/10">
-                            <span class="material-symbols-outlined text-[16px]">delete</span>
+                        <button onclick="event.stopPropagation(); deleteCard(${index})" aria-label="刪除" title="刪除">
+                            <span class="material-symbols-outlined" style="font-size:17px">delete</span>
                         </button>
                     </div>
                 `;
@@ -501,6 +536,110 @@
         function closeModal() { closeAllOverlays(); }
 
         // ==========================================
+        // 4b. 新增表單（先填標題）與首次提示
+        // ==========================================
+        function suggestTitle(text) {
+            const t = (text || '').trim();
+            if (!t) return '';
+            if (isValidURL(t)) {
+                try { return new URL(t).hostname.replace(/^www\./, ''); } catch { return ''; }
+            }
+            const firstLine = t.split('\n').map(l => l.trim()).find(Boolean) || '';
+            return firstLine.length > 24 ? firstLine.slice(0, 24) + '…' : firstLine;
+        }
+
+        function openAddModal() {
+            const box = document.getElementById('modal-content');
+            const options = themeOrder.map(id =>
+                `<option value="${id}"${id === currentThemeId ? ' selected' : ''}>${escapeHTML(themesData[id].icon || '')} ${escapeHTML(themesData[id].name)}</option>`
+            ).join('');
+            box.innerHTML = `
+                <div class="flex justify-between items-center">
+                    <span class="font-bold text-base">新增內容</span>
+                    <button onclick="closeModal()" aria-label="關閉" class="p-1 text-on-surface-variant hover:text-on-surface">
+                        <span class="material-symbols-outlined text-[20px]">close</span>
+                    </button>
+                </div>
+                <div>
+                    <label class="field-label" for="add-title">標題（選填）</label>
+                    <input id="add-title" type="text" placeholder="先給它一個好找的標題" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-outline-variant/50 focus:border-primary outline-none text-sm">
+                </div>
+                <div>
+                    <label class="field-label" for="add-text">內容</label>
+                    <textarea id="add-text" rows="6" placeholder="貼上或輸入文字、網址（可多行）" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-outline-variant/50 focus:border-primary outline-none text-sm resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="field-label" for="add-theme">分類</label>
+                    <select id="add-theme" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-outline-variant/50 focus:border-primary outline-none text-sm">${options}</select>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" id="add-paste-btn" class="px-3.5 py-2 rounded-xl text-sm text-primary hover:bg-surface-container flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[18px]">content_paste</span>從剪貼簿貼上
+                    </button>
+                    <div class="flex gap-2">
+                        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container">取消</button>
+                        <button id="save-add-btn" class="px-5 py-2 rounded-xl bg-primary text-on-primary text-sm font-medium">儲存</button>
+                    </div>
+                </div>
+            `;
+            const titleInput = document.getElementById('add-title');
+            const textInput = document.getElementById('add-text');
+            let titleTouched = false;
+            titleInput.addEventListener('input', () => { titleTouched = true; });
+            // 標題未手動改過時，依內容自動建議（網址→網域名、文字→第一行）
+            textInput.addEventListener('input', () => {
+                if (!titleTouched) titleInput.value = suggestTitle(textInput.value);
+            });
+            document.getElementById('add-paste-btn').onclick = async () => {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    if (text?.trim()) {
+                        textInput.value = text.trim();
+                        if (!titleTouched) titleInput.value = suggestTitle(textInput.value);
+                        textInput.focus();
+                    } else {
+                        showToast('剪貼簿是空的');
+                    }
+                } catch {
+                    textInput.focus();
+                    showToast('請長按內容欄貼上');
+                }
+            };
+            document.getElementById('save-add-btn').onclick = () => {
+                const text = textInput.value.trim();
+                if (!text) { showToast('請先輸入內容'); textInput.focus(); return; }
+                const themeId = document.getElementById('add-theme').value;
+                if (!clipboardData[themeId]) clipboardData[themeId] = [];
+                clipboardData[themeId].unshift({
+                    title: titleInput.value.trim(),
+                    text,
+                    type: isValidURL(text) ? 'url' : 'text'
+                });
+                currentThemeId = themeId;
+                saveData();
+                renderAll();
+                closeModal();
+                showToast('已加入「' + themesData[themeId].name + '」');
+            };
+            document.getElementById('more-menu').classList.add('hidden');
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+            document.getElementById('modal-backdrop').classList.add('flex');
+            pushOverlayState();
+            setTimeout(() => titleInput.focus(), 50);
+        }
+
+        function dismissHint() {
+            localStorage.setItem('clipflow_hint_seen', '1');
+            document.getElementById('hint-bar').style.display = 'none';
+        }
+
+        function maybeShowHint() {
+            if (!localStorage.getItem('clipflow_hint_seen')) {
+                document.getElementById('hint-bar').style.display = 'flex';
+            }
+        }
+
+        // ==========================================
         // 5. 編輯卡片與分類管理（按需展開）
         // ==========================================
         function openEditCardModal(index) {
@@ -672,6 +811,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             initData();
+            maybeShowHint();
             if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
             if (!navigator.onLine) document.getElementById('offline-dot').classList.remove('hidden');
             if (window.matchMedia('(pointer: fine)').matches) document.getElementById('quick-input').focus();
