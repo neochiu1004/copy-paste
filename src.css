@@ -58,3 +58,48 @@ body {
 .empty-state .empty-title { font-size: 1rem; font-weight: 600; color: #1d1d1f; }
 .empty-add-btn { margin-top: .4rem; display: inline-flex; align-items: center; gap: .35rem; padding: .65rem 1.2rem; border-radius: 999px; background: #007aff; color: #fff; font-size: .9rem; font-weight: 600; }
 .field-label { display: block; font-size: .8rem; font-weight: 600; color: #6e6e73; margin-bottom: .35rem; }
+
+/* 第二批：搜尋 / 卡片 meta / 置頂拖曳 / 日夜模式（index.html 內嵌同一份） */
+        .search-bar { display: flex; align-items: center; gap: .5rem; padding: .55rem .9rem; border-radius: 1rem; background: #f5f5f3; color: #6e6e73; }
+        .search-bar input { flex: 1; background: transparent; border: 0; outline: 0; box-shadow: none; font-size: .95rem; color: #1d1d1f; min-width: 0; }
+        .search-bar input:focus { border: 0; outline: 0; box-shadow: none; }
+        .search-status { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: .85rem; color: #6e6e73; }
+        .search-status button { font-weight: 700; color: #007aff; flex: none; }
+        .card-meta { display: flex; align-items: center; gap: .45rem; font-size: .72rem; color: #6e6e73; min-width: 0; }
+        .type-badge { padding: .12rem .5rem; border-radius: 999px; background: #eeeeec; font-weight: 600; flex: none; }
+        .cat-badge { padding: .12rem .5rem; border-radius: 999px; background: #e5f1ff; color: #003d73; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .5rem; }
+        .card-bottom .card-actions { margin-top: 0; padding-top: 0; }
+        .card-actions button.pin-active { color: #007aff; background: #e5f1ff; }
+        .card-actions button.drag-handle { cursor: grab; touch-action: none; }
+        .card-actions button.drag-handle:active { cursor: grabbing; }
+        .tab-add-btn { flex: none; width: 2rem; height: 2rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: #007aff; background: #e5f1ff; }
+        mark { background: #ffe07c; color: inherit; border-radius: .2rem; padding: 0 .1rem; }
+        @keyframes dupFlash { 0%,100% { box-shadow: 0 0 0 0 rgba(0,122,255,0); } 25%,75% { box-shadow: 0 0 0 3px rgba(0,122,255,.65); } }
+        .dup-flash { animation: dupFlash 1.2s ease-in-out 2; }
+        .view-text { white-space: pre-wrap; word-break: break-word; user-select: text; -webkit-user-select: text; font-size: .92rem; line-height: 1.65; max-height: 50dvh; overflow-y: auto; }
+        /* 日／夜模式 */
+        html.dark body { background: #101012; color: #f5f5f7; }
+        .dark .bg-surface { background-color: #101012 !important; }
+        .dark .bg-surface-container-lowest { background-color: #1c1c1e !important; }
+        .dark .bg-surface-container { background-color: #2c2c2e !important; }
+        .dark .text-on-surface { color: #f5f5f7 !important; }
+        .dark .text-on-surface-variant { color: #aeaeb2 !important; }
+        .dark .border-outline-variant\/20, .dark .border-outline-variant\/30, .dark .border-outline-variant\/40, .dark .border-outline-variant\/50 { border-color: #3a3a3c !important; }
+        .dark .app-header, .dark .category-nav { border-bottom-color: #2c2c2e; }
+        .dark .brand-mark { background: #f5f5f7; }
+        .dark .card-actions button { background: #2c2c2e; color: #aeaeb2; }
+        .dark .card-actions button.pin-active { color: #5eb1ff; background: #0a2a4a; }
+        .dark .hint-bar { background: #0a2a4a; color: #bcd9ff; }
+        .dark .empty-state { border-color: #3a3a3c; color: #aeaeb2; }
+        .dark .empty-state .empty-title { color: #f5f5f7; }
+        .dark .search-bar { background: #1c1c1e; color: #aeaeb2; }
+        .dark .search-bar input { color: #f5f5f7; }
+        .dark .type-badge { background: #2c2c2e; color: #aeaeb2; }
+        .dark .cat-badge { background: #0a2a4a; color: #bcd9ff; }
+        .dark .tab-add-btn { background: #0a2a4a; color: #5eb1ff; }
+        .dark mark { background: #7a5c00; color: #fff; }
+        .dark input, .dark textarea, .dark select { color: #f5f5f7; }
+        .dark .bg-on-surface { background-color: #f5f5f7 !important; }
+        .dark .text-surface { color: #101012 !important; }
+        .dark .field-label { color: #aeaeb2; }
