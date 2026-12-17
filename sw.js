@@ -1,6 +1,6 @@
 // ClipFlow service worker: precaches the app shell so the PWA opens
 // offline; Google Fonts are cached at runtime (cache-first).
-const CACHE_VERSION = 'clipflow-v3';
+const CACHE_VERSION = 'clipflow-v4';
 const CORE_ASSETS = [
   './',
   './index.html',

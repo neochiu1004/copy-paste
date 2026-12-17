@@ -27,70 +27,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./app.css">
-    <style>
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        @keyframes pulseFlash {
-            0% { background-color: rgba(0, 0, 0, 0.06); }
-            100% { background-color: transparent; }
-        }
-        .copy-flash { animation: pulseFlash 0.35s ease-out; }
-        .fab-add { position: fixed; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.5rem, env(safe-area-inset-bottom)); z-index: 60; display: inline-flex; align-items: center; gap: .35rem; padding: .8rem 1.25rem; border-radius: 999px; background: #007aff; color: #fff; font-size: .95rem; font-weight: 600; box-shadow: 0 6px 20px rgba(0,122,255,.35); transition: transform .15s ease, opacity .15s ease; }
-        .fab-add:active { transform: scale(.96); }
-        .card-actions { display: flex; align-items: center; gap: .25rem; align-self: flex-end; margin-top: .5rem; padding-top: .25rem; }
-        .card-actions button { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: .6rem; color: #6e6e73; background: #f5f5f3; }
-        .card-actions button:active { background: #e6e6e3; }
-        .hint-bar { display: flex; align-items: center; gap: .75rem; padding: .65rem .9rem; border-radius: .9rem; background: #e5f1ff; color: #003d73; font-size: .83rem; line-height: 1.45; }
-        .hint-bar button { flex: none; font-weight: 700; color: #007aff; padding: .2rem .4rem; }
-        .empty-state { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: 3rem 1.5rem; border: 1.5px dashed #d2d2d7; border-radius: 1.25rem; text-align: center; color: #6e6e73; }
-        .empty-state .empty-title { font-size: 1rem; font-weight: 600; color: #1d1d1f; }
-        .empty-add-btn { margin-top: .4rem; display: inline-flex; align-items: center; gap: .35rem; padding: .65rem 1.2rem; border-radius: 999px; background: #007aff; color: #fff; font-size: .9rem; font-weight: 600; }
-        .field-label { display: block; font-size: .8rem; font-weight: 600; color: #6e6e73; margin-bottom: .35rem; }
-
-        .search-bar { display: flex; align-items: center; gap: .5rem; padding: .55rem .9rem; border-radius: 1rem; background: #f5f5f3; color: #6e6e73; }
-        .search-bar input { flex: 1; background: transparent; border: 0; outline: 0; box-shadow: none; font-size: .95rem; color: #1d1d1f; min-width: 0; }
-        .search-bar input:focus { border: 0; outline: 0; box-shadow: none; }
-        .search-status { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: .85rem; color: #6e6e73; }
-        .search-status button { font-weight: 700; color: #007aff; flex: none; }
-        .card-meta { display: flex; align-items: center; gap: .45rem; font-size: .72rem; color: #6e6e73; min-width: 0; }
-        .type-badge { padding: .12rem .5rem; border-radius: 999px; background: #eeeeec; font-weight: 600; flex: none; }
-        .cat-badge { padding: .12rem .5rem; border-radius: 999px; background: #e5f1ff; color: #003d73; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .5rem; }
-        .card-bottom .card-actions { margin-top: 0; padding-top: 0; }
-        .card-actions button.pin-active { color: #007aff; background: #e5f1ff; }
-        .card-actions button.drag-handle { cursor: grab; touch-action: none; }
-        .card-actions button.drag-handle:active { cursor: grabbing; }
-        .tab-add-btn { flex: none; width: 2rem; height: 2rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: #007aff; background: #e5f1ff; }
-        mark { background: #ffe07c; color: inherit; border-radius: .2rem; padding: 0 .1rem; }
-        @keyframes dupFlash { 0%,100% { box-shadow: 0 0 0 0 rgba(0,122,255,0); } 25%,75% { box-shadow: 0 0 0 3px rgba(0,122,255,.65); } }
-        .dup-flash { animation: dupFlash 1.2s ease-in-out 2; }
-        .view-text { white-space: pre-wrap; word-break: break-word; user-select: text; -webkit-user-select: text; font-size: .92rem; line-height: 1.65; max-height: 50dvh; overflow-y: auto; }
-        /* 日／夜模式 */
-        html.dark body { background: #101012; color: #f5f5f7; }
-        .dark .bg-surface { background-color: #101012 !important; }
-        .dark .bg-surface-container-lowest { background-color: #1c1c1e !important; }
-        .dark .bg-surface-container { background-color: #2c2c2e !important; }
-        .dark .text-on-surface { color: #f5f5f7 !important; }
-        .dark .text-on-surface-variant { color: #aeaeb2 !important; }
-        .dark .border-outline-variant\/20, .dark .border-outline-variant\/30, .dark .border-outline-variant\/40, .dark .border-outline-variant\/50 { border-color: #3a3a3c !important; }
-        .dark .app-header, .dark .category-nav { border-bottom-color: #2c2c2e; }
-        .dark .brand-mark { background: #f5f5f7; }
-        .dark .card-actions button { background: #2c2c2e; color: #aeaeb2; }
-        .dark .card-actions button.pin-active { color: #5eb1ff; background: #0a2a4a; }
-        .dark .hint-bar { background: #0a2a4a; color: #bcd9ff; }
-        .dark .empty-state { border-color: #3a3a3c; color: #aeaeb2; }
-        .dark .empty-state .empty-title { color: #f5f5f7; }
-        .dark .search-bar { background: #1c1c1e; color: #aeaeb2; }
-        .dark .search-bar input { color: #f5f5f7; }
-        .dark .type-badge { background: #2c2c2e; color: #aeaeb2; }
-        .dark .cat-badge { background: #0a2a4a; color: #bcd9ff; }
-        .dark .tab-add-btn { background: #0a2a4a; color: #5eb1ff; }
-        .dark mark { background: #7a5c00; color: #fff; }
-        .dark input, .dark textarea, .dark select { color: #f5f5f7; }
-        .dark .bg-on-surface { background-color: #f5f5f7 !important; }
-        .dark .text-surface { color: #101012 !important; }
-        .dark .field-label { color: #aeaeb2; }
-    </style>
 </head>
 <body class="bg-surface text-on-surface h-[100dvh] w-full flex flex-col overflow-hidden antialiased select-none">
 
@@ -103,13 +39,19 @@
         </div>
 
         <!-- 次要功能全數折疊於此 -->
-        <div class="relative">
+        <div class="relative flex items-center gap-1">
+            <button type="button" id="search-toggle" aria-label="搜尋" onclick="toggleSearch()" class="header-icon-btn">
+                <span class="material-symbols-outlined text-[21px]">search</span>
+            </button>
             <button id="menu-trigger" aria-label="更多選項" onclick="toggleMoreMenu(event)" class="menu-trigger w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
                 <span class="material-symbols-outlined text-[20px]">more_horiz</span>
             </button>
             <div id="more-menu" class="hidden absolute right-0 mt-1.5 w-52 bg-surface-container-lowest rounded-2xl shadow-lg border border-outline-variant/30 py-1.5 z-50 text-sm">
                 <button onclick="openThemeManager()" class="w-full px-4 py-2.5 text-left hover:bg-surface-container flex items-center gap-2.5 text-on-surface">
                     <span class="material-symbols-outlined text-[18px] text-on-surface-variant">folder</span> 分類管理
+                </button>
+                <button onclick="enterOrganizeMode()" class="w-full px-4 py-2.5 text-left hover:bg-surface-container flex items-center gap-2.5 text-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-on-surface-variant">drag_indicator</span> 整理卡片
                 </button>
                 <button onclick="exportBackup()" class="w-full px-4 py-2.5 text-left hover:bg-surface-container flex items-center gap-2.5 text-on-surface">
                     <span class="material-symbols-outlined text-[18px] text-on-surface-variant">download</span> <span id="export-label">匯出備份</span>
@@ -152,20 +94,20 @@
                 </button>
             </form>
 
-            <!-- 跨分類搜尋 -->
-            <div class="search-bar">
+            <!-- 跨分類搜尋（預設折疊，右上放大鏡展開） -->
+            <div class="search-bar" id="search-bar" style="display:none">
                 <span class="material-symbols-outlined" style="font-size:19px">search</span>
                 <input id="search-input" type="search" autocomplete="off" aria-label="搜尋標題或內容" placeholder="搜尋標題或內容（跨分類）">
-                <button type="button" id="search-clear" aria-label="清除搜尋" style="display:none" class="flex items-center">
+                <span id="search-count" class="search-count"></span>
+                <button type="button" id="search-clear" aria-label="關閉搜尋" class="flex items-center">
                     <span class="material-symbols-outlined" style="font-size:18px">close</span>
                 </button>
             </div>
-            <div id="search-status" class="search-status" style="display:none"></div>
 
-            <!-- 首次使用提示（看過即不再顯示） -->
-            <div id="hint-bar" class="hint-bar" style="display:none">
-                <span>點卡片複製；左滑刪除；卡片右下角可置頂、拖曳排序（⠿）、編輯。長按分類可改名；右下角「＋ 新增」先填標題再存。</span>
-                <button type="button" onclick="dismissHint()">知道了</button>
+            <!-- 整理模式列 -->
+            <div id="organize-bar" class="organize-bar" style="display:none">
+                <span>整理模式：拖曳排序、置頂、刪除</span>
+                <button type="button" onclick="exitOrganizeMode()">完成</button>
             </div>
 
             <!-- 剪貼卡片網格 -->
@@ -174,7 +116,7 @@
     </main>
 
     <!-- 明確的新增入口 -->
-    <button type="button" class="fab-add" onclick="openAddModal()" aria-label="新增內容">
+    <button type="button" id="fab-add" class="fab-add" onclick="openAddModal()" aria-label="新增內容">
         <span class="material-symbols-outlined" style="font-size:20px">add</span>新增
     </button>
 
@@ -252,6 +194,7 @@
         let searchQuery = '';
         let lastUndoAction = null;
         let suppressCardClick = false;
+        let organizeMode = false;
         const imageUrlCache = new Map();
 
         const DEFAULT_THEMES = {
@@ -499,16 +442,16 @@
             if (!item) return;
             const box = document.getElementById('modal-content');
             box.innerHTML = `
-                <div class="flex justify-between items-center gap-2">
+                <div class="sheet-topbar">
+                    <button type="button" class="sheet-cancel" onclick="closeModal()">關閉</button>
                     <span class="font-bold text-base truncate">${escapeHTML(item.title || '內容')}</span>
-                    <button onclick="closeModal()" aria-label="關閉" class="p-1 text-on-surface-variant hover:text-on-surface flex-none">
-                        <span class="material-symbols-outlined text-[20px]">close</span>
-                    </button>
+                    <button type="button" id="view-copy-btn" class="sheet-done">複製全文</button>
                 </div>
                 <div class="view-text">${escapeHTML(item.text || '')}</div>
-                <div class="flex justify-end gap-2">
-                    <button onclick="openEditCardModal('${themeId}', ${index})" class="px-4 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container">編輯</button>
-                    <button id="view-copy-btn" class="px-5 py-2 rounded-xl bg-primary text-on-primary text-sm font-medium">複製全文</button>
+                <div>
+                    <button type="button" class="sheet-quiet-btn" onclick="openEditCardModal('${themeId}', ${index})">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>編輯
+                    </button>
                 </div>
             `;
             document.getElementById('view-copy-btn').onclick = async () => {
@@ -527,26 +470,15 @@
             const searching = !!searchQuery.trim();
             container.innerHTML = '';
 
-            const status = document.getElementById('search-status');
-            if (status) {
-                if (searching) {
-                    status.style.display = 'flex';
-                    status.innerHTML = `<span>搜尋「${escapeHTML(searchQuery.trim())}」：${entries.length} 筆（跨分類）</span>
-                        <button type="button" onclick="clearSearch()">清除搜尋</button>`;
-                } else {
-                    status.style.display = 'none';
-                    status.innerHTML = '';
-                }
-            }
-            const clearBtn = document.getElementById('search-clear');
-            if (clearBtn) clearBtn.style.display = searching ? 'flex' : 'none';
+            const count = document.getElementById('search-count');
+            if (count) count.textContent = searching ? `${entries.length} 筆` : '';
 
             if (entries.length === 0) {
                 container.innerHTML = searching ? `
                     <div class="empty-state">
                         <span class="material-symbols-outlined" style="font-size:40px">search_off</span>
                         <div class="empty-title">找不到符合「${escapeHTML(searchQuery.trim())}」的內容</div>
-                        <button type="button" class="empty-add-btn" onclick="clearSearch()">清除搜尋</button>
+                        <button type="button" class="empty-add-btn" onclick="toggleSearch(false)">清除搜尋</button>
                     </div>` : `
                     <div class="empty-state">
                         <span class="material-symbols-outlined" style="font-size:40px">content_paste</span>
@@ -570,16 +502,17 @@
                 card.dataset.cardTheme = themeId;
                 card.dataset.cardIndex = index;
                 card.dataset.visibleIndex = visibleIndex;
-                card.className = "group relative bg-surface-container-lowest border border-outline-variant/30 hover:border-outline-variant rounded-2xl p-4 flex flex-col justify-between min-h-[7.5rem] cursor-pointer transition-all";
+                card.className = "clip-card group relative flex flex-col justify-between min-h-[7.5rem] cursor-pointer" +
+                    (item.pinned ? " pinned-card" : "") + (isImage ? " image-card" : "");
 
                 let contentHTML = '';
                 if (isImage) {
                     contentHTML = `
                         <div>
-                            <div class="w-full h-36 rounded-xl overflow-hidden bg-surface-container flex items-center justify-center">
+                            <div class="card-img-wrap h-44 overflow-hidden bg-surface-container flex items-center justify-center">
                                 <img id="slot-img-${themeId}-${index}" data-image-id="${item.imageId}" src="" class="w-full h-full object-cover" alt="">
                             </div>
-                            ${item.title ? `<div class="text-sm font-semibold text-on-surface mt-2 truncate">${highlightHTML(item.title)}</div>` : ''}
+                            ${item.title ? `<div class="card-title mt-3 truncate">${highlightHTML(item.title)}</div>` : ''}
                         </div>
                     `;
                 } else if (isUrl) {
@@ -587,8 +520,9 @@
                     try { domain = new URL(item.text.trim()).hostname; } catch {}
                     contentHTML = `
                         <div class="flex items-start justify-between gap-2">
+                            <img class="favicon-img" src="https://${escapeHTML(domain)}/favicon.ico" alt="" onerror="this.style.display='none'">
                             <div class="min-w-0 flex-1">
-                                <div class="text-sm font-semibold text-on-surface truncate">${highlightHTML(item.title || domain)}</div>
+                                <div class="card-title truncate">${highlightHTML(item.title || domain)}</div>
                                 <div class="text-xs text-on-surface-variant truncate mt-1">${highlightHTML(item.text)}</div>
                             </div>
                             <a href="${escapeHTML(item.text.trim())}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" aria-label="開啟連結" class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container">
@@ -599,49 +533,71 @@
                 } else {
                     contentHTML = `
                         <div>
-                            ${item.title ? `<div class="text-sm font-semibold text-on-surface mb-1 truncate">${highlightHTML(item.title)}</div>` : ''}
-                            <p class="text-sm text-on-surface-variant leading-relaxed line-clamp-4 whitespace-pre-wrap break-words">${highlightHTML(item.text)}</p>
+                            ${item.title ? `<div class="card-title mb-1 truncate">${highlightHTML(item.title)}</div>` : ''}
+                            <p class="card-body-text line-clamp-4 whitespace-pre-wrap break-words">${highlightHTML(item.text)}</p>
                         </div>
                     `;
                 }
 
                 const typeLabel = isImage ? '圖片' : (isUrl ? '連結' : '文字');
-                const charCount = !isImage && item.text ? `${item.text.length} 字` : '';
                 const isLong = !isImage && item.text &&
                     (item.text.length > 120 || item.text.split('\n').length > 4);
                 const metaHTML = `
                     <div class="card-meta">
                         <span class="type-badge">${typeLabel}</span>
-                        ${charCount ? `<span>${charCount}</span>` : ''}
+                        ${isLong ? `<span>· ${item.text.length} 字</span>` : ''}
                         ${searching ? `<span class="cat-badge">${escapeHTML(themesData[themeId]?.icon || '')} ${escapeHTML(themesData[themeId]?.name || '')}</span>` : ''}
                     </div>`;
 
-                // 操作固定顯示（觸控裝置沒有 hover）：拖曳／置頂／展開／編輯／刪除
-                const actionsHTML = `
+                // 平時只留編輯；拖曳／置頂／刪除在整理模式浮現（左滑刪除照舊）
+                const actionsHTML = organizeMode ? `
                     <div class="card-actions">
                         ${searching ? '' : `<button type="button" class="drag-handle" aria-label="拖曳排序" title="拖曳排序">
-                            <span class="material-symbols-outlined" style="font-size:17px">drag_indicator</span>
+                            <span class="material-symbols-outlined" style="font-size:19px">drag_indicator</span>
                         </button>`}
                         <button type="button" onclick="event.stopPropagation(); togglePin('${themeId}', ${index})" aria-label="${item.pinned ? '取消置頂' : '置頂'}" title="${item.pinned ? '取消置頂' : '置頂'}" class="${item.pinned ? 'pin-active' : ''}">
-                            <span class="material-symbols-outlined" style="font-size:17px">push_pin</span>
-                        </button>
-                        ${isLong ? `<button type="button" onclick="event.stopPropagation(); openViewModal('${themeId}', ${index})" aria-label="展開看全文" title="看全文">
-                            <span class="material-symbols-outlined" style="font-size:17px">open_in_full</span>
-                        </button>` : ''}
-                        <button type="button" onclick="event.stopPropagation(); openEditCardModal('${themeId}', ${index})" aria-label="編輯標題與內容" title="編輯">
-                            <span class="material-symbols-outlined" style="font-size:17px">edit</span>
+                            <span class="material-symbols-outlined" style="font-size:18px">push_pin</span>
                         </button>
                         <button type="button" onclick="event.stopPropagation(); deleteCard('${themeId}', ${index})" aria-label="刪除" title="刪除">
-                            <span class="material-symbols-outlined" style="font-size:17px">delete</span>
+                            <span class="material-symbols-outlined" style="font-size:18px">delete</span>
+                        </button>
+                    </div>
+                ` : `
+                    <div class="card-actions">
+                        <button type="button" onclick="event.stopPropagation(); openEditCardModal('${themeId}', ${index})" aria-label="編輯標題與內容" title="編輯">
+                            <span class="material-symbols-outlined" style="font-size:18px">edit</span>
                         </button>
                     </div>
                 `;
 
-                card.innerHTML = contentHTML +
+                // 內容太長時，明確的「看全文」入口點進去讀完（點卡片本身是複製）
+                const viewFullHTML = (isLong && !organizeMode) ? `
+                    <button type="button" class="view-full-btn" onclick="event.stopPropagation(); openViewModal('${themeId}', ${index})" aria-label="看全文">
+                        看全文<span class="material-symbols-outlined" style="font-size:16px">expand_more</span>
+                    </button>` : '';
+
+                card.innerHTML = contentHTML + viewFullHTML +
                     `<div class="card-bottom">${metaHTML}${actionsHTML}</div>`;
 
                 // 0ms 單擊即複製（拖曳結束後的 click 要吞掉）
-                card.onclick = () => { if (!suppressCardClick) copyCardContent(card, item); };
+                card.onclick = () => { if (!suppressCardClick && !organizeMode) copyCardContent(card, item); };
+                if (!organizeMode && !searching) {
+                    let pressTimer = null, pressX = 0, pressY = 0;
+                    card.addEventListener('pointerdown', (e) => {
+                        pressX = e.clientX; pressY = e.clientY;
+                        pressTimer = setTimeout(() => {
+                            suppressCardClick = true;
+                            setTimeout(() => { suppressCardClick = false; }, 400);
+                            navigator.vibrate?.(10);
+                            enterOrganizeMode();
+                        }, 600);
+                    });
+                    card.addEventListener('pointermove', (e) => {
+                        if (Math.hypot(e.clientX - pressX, e.clientY - pressY) > 10) clearTimeout(pressTimer);
+                    });
+                    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev =>
+                        card.addEventListener(ev, () => clearTimeout(pressTimer)));
+                }
                 card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyCardContent(card, item); } };
 
                 attachSwipeDelete(card, themeId, index);
@@ -740,9 +696,10 @@
 
         // 【複製動作】0ms 無延遲
         async function copyCardContent(cardEl, item) {
-            cardEl.classList.remove('copy-flash');
+            cardEl.classList.remove('copy-flash', 'copied');
             void cardEl.offsetWidth;
-            cardEl.classList.add('copy-flash');
+            cardEl.classList.add('copy-flash', 'copied');
+            setTimeout(() => cardEl.classList.remove('copied'), 950);
 
             if (item.type === 'image' && item.imageId) {
                 const blob = await getImageBlob(item.imageId);
@@ -861,48 +818,41 @@
 
         function openAddModal() {
             const box = document.getElementById('modal-content');
-            const options = themeOrder.map(id =>
-                `<option value="${id}"${id === currentThemeId ? ' selected' : ''}>${escapeHTML(themesData[id].icon || '')} ${escapeHTML(themesData[id].name)}</option>`
+            let selectedThemeId = currentThemeId;
+            const chips = themeOrder.map(id =>
+                `<button type="button" class="theme-chip${id === currentThemeId ? ' on' : ''}" data-theme-chip="${id}">${escapeHTML(themesData[id].icon || '')} ${escapeHTML(themesData[id].name)}</button>`
             ).join('');
             box.innerHTML = `
-                <div class="flex justify-between items-center">
+                <div class="sheet-topbar">
+                    <button type="button" class="sheet-cancel" onclick="closeModal()">取消</button>
                     <span class="font-bold text-base">新增內容</span>
-                    <button onclick="closeModal()" aria-label="關閉" class="p-1 text-on-surface-variant hover:text-on-surface">
-                        <span class="material-symbols-outlined text-[20px]">close</span>
+                    <button type="button" id="save-add-btn" class="sheet-done">完成</button>
+                </div>
+                <input id="add-title" type="text" placeholder="標題（選填）" aria-label="標題" class="sheet-title-input">
+                <div class="sheet-divider"></div>
+                <textarea id="add-text" rows="6" placeholder="內容：貼上或輸入文字、網址" aria-label="內容" class="sheet-text-input"></textarea>
+                <div id="add-image-preview" style="display:none">
+                    <img id="add-image-img" alt="已選圖片" class="w-full rounded-2xl object-cover" style="max-height:12rem">
+                    <button type="button" id="add-image-remove" class="mt-1.5 text-sm font-medium" style="color:#ba1a1a">移除圖片</button>
+                </div>
+                <div class="theme-chips" id="add-theme-chips" aria-label="選擇分類">${chips}</div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="add-paste-btn" class="sheet-quiet-btn">
+                        <span class="material-symbols-outlined text-[18px]">content_paste</span>從剪貼簿貼上
                     </button>
-                </div>
-                <div>
-                    <label class="field-label" for="add-title">標題（選填）</label>
-                    <input id="add-title" type="text" placeholder="先給它一個好找的標題" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-outline-variant/50 focus:border-primary outline-none text-sm">
-                </div>
-                <div>
-                    <label class="field-label" for="add-text">內容</label>
-                    <textarea id="add-text" rows="6" placeholder="貼上或輸入文字、網址（可多行）" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-outline-variant/50 focus:border-primary outline-none text-sm resize-none"></textarea>
-                    <div id="add-image-preview" style="display:none" class="mt-2">
-                        <img id="add-image-img" alt="已選圖片" class="w-full rounded-xl object-cover" style="max-height:12rem">
-                        <button type="button" id="add-image-remove" class="mt-1.5 text-sm font-medium" style="color:#ba1a1a">移除圖片</button>
-                    </div>
-                </div>
-                <div>
-                    <label class="field-label" for="add-theme">分類</label>
-                    <select id="add-theme" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-outline-variant/50 focus:border-primary outline-none text-sm">${options}</select>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex gap-1">
-                        <button type="button" id="add-paste-btn" class="px-3 py-2 rounded-xl text-sm text-primary hover:bg-surface-container flex items-center gap-1.5">
-                            <span class="material-symbols-outlined text-[18px]">content_paste</span>貼上
-                        </button>
-                        <button type="button" id="add-image-btn" class="px-3 py-2 rounded-xl text-sm text-primary hover:bg-surface-container flex items-center gap-1.5">
-                            <span class="material-symbols-outlined text-[18px]">image</span>選圖片
-                        </button>
-                        <input type="file" id="add-image-input" accept="image/*" class="hidden">
-                    </div>
-                    <div class="flex gap-2">
-                        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container">取消</button>
-                        <button id="save-add-btn" class="px-5 py-2 rounded-xl bg-primary text-on-primary text-sm font-medium">儲存</button>
-                    </div>
+                    <button type="button" id="add-image-btn" class="sheet-quiet-btn">
+                        <span class="material-symbols-outlined text-[18px]">image</span>選圖片
+                    </button>
+                    <input type="file" id="add-image-input" accept="image/*" class="hidden">
                 </div>
             `;
+            document.querySelectorAll('[data-theme-chip]').forEach(chip => {
+                chip.onclick = () => {
+                    selectedThemeId = chip.dataset.themeChip;
+                    document.querySelectorAll('[data-theme-chip]').forEach(c =>
+                        c.classList.toggle('on', c === chip));
+                };
+            });
             const titleInput = document.getElementById('add-title');
             const textInput = document.getElementById('add-text');
             let titleTouched = false;
@@ -948,7 +898,7 @@
             document.getElementById('add-image-remove').onclick = () => {
                 selectedImage = null;
                 document.getElementById('add-image-preview').style.display = 'none';
-                textInput.placeholder = '貼上或輸入文字、網址（可多行）';
+                textInput.placeholder = '內容：貼上或輸入文字、網址';
             };
             box.addEventListener('paste', (e) => {
                 for (const item of (e.clipboardData?.items || [])) {
@@ -960,7 +910,7 @@
                 }
             });
             document.getElementById('save-add-btn').onclick = async () => {
-                const themeId = document.getElementById('add-theme').value;
+                const themeId = selectedThemeId;
                 if (selectedImage) {
                     currentThemeId = themeId;
                     closeModal();
@@ -991,16 +941,6 @@
             setTimeout(() => titleInput.focus(), 50);
         }
 
-        function dismissHint() {
-            localStorage.setItem('clipflow_hint_seen', '1');
-            document.getElementById('hint-bar').style.display = 'none';
-        }
-
-        function maybeShowHint() {
-            if (!localStorage.getItem('clipflow_hint_seen')) {
-                document.getElementById('hint-bar').style.display = 'flex';
-            }
-        }
 
         // ==========================================
         // 5. 編輯卡片與分類管理（按需展開）
@@ -1011,26 +951,16 @@
             const isImage = item.type === 'image' || !!item.imageId;
             const box = document.getElementById('modal-content');
             box.innerHTML = `
-                <div class="flex justify-between items-center">
+                <div class="sheet-topbar">
+                    <button type="button" class="sheet-cancel" onclick="closeModal()">取消</button>
                     <span class="font-bold text-base">編輯</span>
-                    <button onclick="closeModal()" aria-label="關閉" class="p-1 text-on-surface-variant hover:text-on-surface">
-                        <span class="material-symbols-outlined text-[20px]">close</span>
-                    </button>
+                    <button type="button" id="save-edit-btn" class="sheet-done">完成</button>
                 </div>
-                <div>
-                    <label class="field-label" for="edit-title">標題（選填）</label>
-                    <input id="edit-title" type="text" value="${escapeHTML(item.title || '')}" placeholder="標題（選填）" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-outline-variant/50 focus:border-primary outline-none text-sm">
-                </div>
+                <input id="edit-title" type="text" value="${escapeHTML(item.title || '')}" placeholder="標題（選填）" aria-label="標題" class="sheet-title-input">
+                <div class="sheet-divider"></div>
                 ${isImage
-                    ? `<img id="edit-image-img" alt="圖片內容" class="w-full rounded-xl object-cover" style="max-height:14rem">`
-                    : `<div>
-                           <label class="field-label" for="edit-text">內容</label>
-                           <textarea id="edit-text" rows="5" placeholder="內容" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-outline-variant/50 focus:border-primary outline-none text-sm resize-none">${escapeHTML(item.text || '')}</textarea>
-                       </div>`}
-                <div class="flex justify-end gap-2">
-                    <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm text-on-surface-variant hover:bg-surface-container">取消</button>
-                    <button id="save-edit-btn" class="px-4 py-2 rounded-xl bg-primary text-on-primary text-sm font-medium">儲存</button>
-                </div>
+                    ? `<img id="edit-image-img" alt="圖片內容" class="w-full rounded-2xl object-cover" style="max-height:14rem">`
+                    : `<textarea id="edit-text" rows="6" placeholder="內容" aria-label="內容" class="sheet-text-input">${escapeHTML(item.text || '')}</textarea>`}
             `;
             if (isImage && item.imageId) {
                 getImageBlob(item.imageId).then(blob => {
@@ -1200,6 +1130,38 @@
             pushOverlayState();
         }
 
+        function toggleSearch(force) {
+            const bar = document.getElementById('search-bar');
+            const show = force !== undefined ? force : bar.style.display === 'none';
+            if (show) {
+                exitOrganizeMode();
+                bar.style.display = 'flex';
+                setTimeout(() => document.getElementById('search-input')?.focus(), 50);
+            } else {
+                bar.style.display = 'none';
+                clearSearch();
+            }
+        }
+
+        function enterOrganizeMode() {
+            closeAllOverlays();
+            if (searchQuery) toggleSearch(false);
+            organizeMode = true;
+            document.getElementById('organize-bar').style.display = 'flex';
+            document.getElementById('fab-add').style.display = 'none';
+            document.getElementById('grid-container').classList.add('organizing');
+            renderCards();
+        }
+
+        function exitOrganizeMode() {
+            if (!organizeMode) return;
+            organizeMode = false;
+            document.getElementById('organize-bar').style.display = 'none';
+            document.getElementById('fab-add').style.display = '';
+            document.getElementById('grid-container').classList.remove('organizing');
+            renderCards();
+        }
+
         function clearSearch() {
             searchQuery = '';
             const input = document.getElementById('search-input');
@@ -1208,6 +1170,7 @@
         }
 
         function switchTheme(key) {
+            if (organizeMode) exitOrganizeMode();
             searchQuery = '';
             const input = document.getElementById('search-input');
             if (input) input.value = '';
@@ -1406,7 +1369,7 @@
             searchQuery = e.target.value;
             renderAll();
         });
-        document.getElementById('search-clear').addEventListener('click', clearSearch);
+        document.getElementById('search-clear').addEventListener('click', () => toggleSearch(false));
 
         document.getElementById('quick-input').addEventListener('input', (e) => {
             document.getElementById('quick-submit-btn').classList.toggle('hidden', !e.target.value.trim());
@@ -1417,7 +1380,6 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             initData();
-            maybeShowHint();
             applyThemeMode(localStorage.getItem('clipflow_theme_mode') || 'system');
             updateExportLabel();
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => {

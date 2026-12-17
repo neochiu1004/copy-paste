@@ -103,3 +103,77 @@ body {
         .dark .bg-on-surface { background-color: #f5f5f7 !important; }
         .dark .text-surface { color: #101012 !important; }
         .dark .field-label { color: #aeaeb2; }
+
+/* ===== 四簡風改版：設計 token + 首屏瘦身 + 整理模式 + 底部抽屜 ===== */
+:root {
+    --bg: #fbfbfa; --card: #ffffff; --hairline: #ececea;
+    --text: #1d1d1f; --muted: #6e6e73;
+    --accent: #007aff; --accent-soft: #e5f1ff;
+    --shadow-card: 0 2px 10px rgba(0,0,0,.035);
+}
+html.dark {
+    --bg: #101012; --card: #1c1c1e; --hairline: #2c2c2e;
+    --text: #f5f5f7; --muted: #aeaeb2;
+    --accent-soft: #0a2a4a;
+    --shadow-card: none;
+}
+body { background: var(--bg); color: var(--text); }
+.app-header, .category-nav, main { background: var(--bg) !important; }
+.app-header, .category-nav { border-bottom: 1px solid var(--hairline); }
+.brand-mark { background: var(--accent); }
+.header-icon-btn { width: 2.25rem; height: 2.25rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); }
+.header-icon-btn:active { background: var(--accent-soft); color: var(--accent); }
+.quick-add { background: var(--card) !important; border: 1px solid var(--hairline) !important; border-radius: 16px; box-shadow: var(--shadow-card); min-height: 54px; }
+.search-bar { background: var(--card); border: 1px solid var(--hairline); border-radius: 16px; box-shadow: var(--shadow-card); padding: .8rem 1rem; }
+.search-bar input { color: var(--text); }
+.search-count { font-size: .8rem; color: var(--muted); flex: none; }
+.organize-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .65rem .95rem; border-radius: 14px; background: var(--accent-soft); color: var(--text); font-size: .85rem; }
+.organize-bar button { font-weight: 700; color: var(--accent); flex: none; padding: .2rem .4rem; }
+.clip-card { background: var(--card) !important; border: 1px solid var(--hairline) !important; border-radius: 20px !important; box-shadow: var(--shadow-card); padding: 18px !important; transition: transform .15s ease; }
+.clip-card:active { transform: scale(.985); }
+.clip-card.pinned-card { padding-left: 21px !important; }
+.clip-card.pinned-card::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px; background: var(--accent); }
+.clip-card.image-card { overflow: hidden; }
+.clip-card .card-img-wrap { margin: -18px -18px 0; }
+.clip-card.pinned-card .card-img-wrap { margin-left: -21px; }
+.card-title { font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: var(--text); }
+.card-body-text { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.card-meta { font-size: 11.5px; color: var(--muted); opacity: .85; }
+.type-badge { background: transparent; padding: 0; font-weight: 500; }
+.cat-badge { background: transparent; color: var(--accent); padding: 0; }
+.card-actions button { background: transparent; color: var(--muted); width: 2.1rem; height: 2.1rem; }
+.card-actions button:active { background: var(--accent-soft); }
+.card-actions button.pin-active { background: transparent; color: var(--accent); }
+.view-full-btn { display: inline-flex; align-items: center; gap: .15rem; margin-top: .45rem; font-size: .83rem; font-weight: 600; color: var(--accent); padding: .15rem 0; }
+.favicon-img { width: 18px; height: 18px; border-radius: 5px; flex: none; margin-top: 1px; }
+@keyframes wiggle { 0%,100% { transform: rotate(-.45deg); } 50% { transform: rotate(.45deg); } }
+.organizing .clip-card { animation: wiggle .28s ease-in-out infinite; }
+.organizing .clip-card:nth-child(even) { animation-delay: .14s; }
+.clip-card.copied::after { content: "✓"; position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 999px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; animation: copiedPop .9s ease forwards; }
+@keyframes copiedPop { 0% { opacity: 0; transform: scale(.5); } 20% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: scale(.9); } }
+.fab-add { box-shadow: 0 8px 22px rgba(0,122,255,.38); padding: .85rem 1.4rem; }
+html.dark .fab-add { box-shadow: 0 8px 26px rgba(0,122,255,.5); }
+.tab-add-btn { background: var(--accent-soft); color: var(--accent); }
+.empty-state { border-color: var(--hairline); color: var(--muted); background: var(--card); }
+.empty-state .empty-title { color: var(--text); }
+/* 底部抽屜 */
+#modal-backdrop { align-items: flex-end !important; padding: 0 !important; }
+#modal-content { background: var(--card) !important; color: var(--text); width: 100%; max-width: 560px; border-radius: 24px 24px 0 0 !important; border: 1px solid var(--hairline); padding: 14px 22px max(22px, env(safe-area-inset-bottom)) !important; animation: sheetUp .34s cubic-bezier(.32,.72,.24,1); }
+#modal-content::before { content: ""; display: block; width: 38px; height: 5px; border-radius: 999px; background: var(--hairline); margin: 0 auto 8px; }
+@keyframes sheetUp { from { transform: translateY(48px); opacity: .4; } to { transform: translateY(0); opacity: 1; } }
+@media (min-width: 640px) {
+    #modal-backdrop { align-items: center !important; padding: 1rem !important; }
+    #modal-content { border-radius: 24px !important; }
+}
+.sheet-topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.sheet-cancel { font-size: .92rem; color: var(--muted); padding: .3rem 0; }
+.sheet-done { font-size: .95rem; font-weight: 700; color: var(--accent); padding: .3rem 0; }
+.sheet-title-input { width: 100%; font-size: 1.3rem; font-weight: 700; letter-spacing: -.01em; background: transparent; border: 0; outline: 0; box-shadow: none; color: var(--text); padding: .2rem 0; }
+.sheet-title-input:focus { border: 0; outline: 0; box-shadow: none; }
+.sheet-text-input { width: 100%; font-size: .98rem; line-height: 1.65; background: transparent; border: 0; outline: 0; box-shadow: none; color: var(--text); resize: none; padding: .2rem 0; min-height: 8.5rem; }
+.sheet-text-input:focus { border: 0; outline: 0; box-shadow: none; }
+.sheet-divider { border-top: 1px solid var(--hairline); }
+.theme-chips { display: flex; gap: .5rem; flex-wrap: wrap; }
+.theme-chip { padding: .45rem .95rem; border-radius: 999px; font-size: .88rem; background: var(--bg); border: 1px solid var(--hairline); color: var(--muted); }
+.theme-chip.on { background: var(--text); color: var(--bg); border-color: transparent; font-weight: 600; }
+.sheet-quiet-btn { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; font-weight: 600; color: var(--accent); padding: .45rem .6rem .45rem 0; }
