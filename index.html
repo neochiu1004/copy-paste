@@ -24,11 +24,12 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./app.css">
 </head>
 <body class="bg-surface text-on-surface h-[100dvh] w-full flex flex-col overflow-hidden antialiased select-none">
+<!-- 內嵌 SVG 圖示（Material Symbols 路徑，Apache-2.0）：不載圖示字型，載入不閃爍、離線也在 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="icon-search" viewBox="0 -960 960 960"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"/></symbol><symbol id="icon-more_horiz" viewBox="0 -960 960 960"><path d="M207.86-432Q188-432 174-446.14t-14-34Q160-500 174.14-514t34-14Q228-528 242-513.86t14 34Q256-460 241.86-446t-34 14Zm272 0Q460-432 446-446.14t-14-34Q432-500 446.14-514t34-14Q500-528 514-513.86t14 34Q528-460 513.86-446t-34 14Zm272 0Q732-432 718-446.14t-14-34Q704-500 718.14-514t34-14Q772-528 786-513.86t14 34Q800-460 785.86-446t-34 14Z"/></symbol><symbol id="icon-folder" viewBox="0 -960 960 960"><path d="M140-160q-24 0-42-18.5T80-220v-520q0-23 18-41.5t42-18.5h281l60 60h339q23 0 41.5 18.5T880-680v460q0 23-18.5 41.5T820-160H140Zm0-60h680v-460H456l-60-60H140v520Zm0 0v-520 520Z"/></symbol><symbol id="icon-drag_indicator" viewBox="0 -960 960 960"><path d="M349.91-160q-28.91 0-49.41-20.59-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5Zm260 0q-28.91 0-49.41-20.59-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5Zm-260-250q-28.91 0-49.41-20.59-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5Zm260 0q-28.91 0-49.41-20.59-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5Zm-260-250q-28.91 0-49.41-20.59-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5Zm260 0q-28.91 0-49.41-20.59-20.5-20.59-20.5-49.5t20.59-49.41q20.59-20.5 49.5-20.5t49.41 20.59q20.5 20.59 20.5 49.5t-20.59 49.41q-20.59 20.5-49.5 20.5Z"/></symbol><symbol id="icon-download" viewBox="0 -960 960 960"><path d="M480-313 287-506l43-43 120 120v-371h60v371l120-120 43 43-193 193ZM220-160q-24 0-42-18t-18-42v-143h60v143h520v-143h60v143q0 24-18 42t-42 18H220Z"/></symbol><symbol id="icon-upload" viewBox="0 -960 960 960"><path d="M450-313v-371L330-564l-43-43 193-193 193 193-43 43-120-120v371h-60ZM220-160q-24 0-42-18t-18-42v-143h60v143h520v-143h60v143q0 24-18 42t-42 18H220Z"/></symbol><symbol id="icon-dark_mode" viewBox="0 -960 960 960"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q8 0 17 .5t23 1.5q-36 32-56 79t-20 99q0 90 63 153t153 63q52 0 99-18.5t79-51.5q1 12 1.5 19.5t.5 14.5q0 150-105 255T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.67 16.5Q688.67-384 660-384q-114.69 0-195.34-80.66Q384-545.31 384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></symbol><symbol id="icon-content_paste" viewBox="0 -960 960 960"><path d="M180-120q-26 0-43-17t-17-43v-600q0-26 17-43t43-17h202q7-35 34.5-57.5T480-920q36 0 63.5 22.5T578-840h202q26 0 43 17t17 43v600q0 26-17 43t-43 17H180Zm0-60h600v-600h-60v90H240v-90h-60v600Zm328.5-611.5Q520-803 520-820t-11.5-28.5Q497-860 480-860t-28.5 11.5Q440-837 440-820t11.5 28.5Q463-780 480-780t28.5-11.5Z"/></symbol><symbol id="icon-close" viewBox="0 -960 960 960"><path d="m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/></symbol><symbol id="icon-add" viewBox="0 -960 960 960"><path d="M450-450H200v-60h250v-250h60v250h250v60H510v250h-60v-250Z"/></symbol><symbol id="icon-edit" viewBox="0 -960 960 960"><path d="M180-180h44l472-471-44-44-472 471v44Zm-60 60v-128l575-574q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L248-120H120Zm659-617-41-41 41 41Zm-105 64-22-22 44 44-22-22Z"/></symbol><symbol id="icon-search_off" viewBox="0 -960 960 960"><path d="M136-136q-56-56-56-134t56-134q56-56 134-56t134 56q56 56 56 134t-56 134q-56 56-134 56t-134-56Zm700 16L573-383q-14 11-31.5 21.5T508-344q-5-14-11-28.5T483-399q54-21 91.5-69.5T612-584q0-81-57-138.5T417-780q-82 0-139.5 57.5T220-584q0 17 3.5 35.5T232-517q-13 2-29 6.5T174-500q-7-18-10.5-40t-3.5-44q0-107 75-181.5T417-840q106 0 180.5 75T672-584q0 43-15 85t-41 73l264 262-44 44Zm-635-56 69-69 68 68 23-23-69-69 71-71-23-23-70 70-70-70-23 23 70 70-70 70 24 24Z"/></symbol><symbol id="icon-north_east" viewBox="0 -960 960 960"><path d="m202-160-42-42 498-498H364v-60h396v396h-60v-294L202-160Z"/></symbol><symbol id="icon-push_pin" viewBox="0 -960 960 960"><path d="m634-448 86 77v60H510v241l-30 30-30-30v-241H240v-60l80-77v-332h-50v-60h414v60h-50v332Zm-313 77h312l-59-55v-354H380v354l-59 55Zm156 0Z"/></symbol><symbol id="icon-delete" viewBox="0 -960 960 960"><path d="M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-41v-60h188v-30h264v30h188v60h-41v570q0 24-18 42t-42 18H261Zm438-630H261v570h438v-570ZM367-266h60v-399h-60v399Zm166 0h60v-399h-60v399ZM261-750v570-570Z"/></symbol><symbol id="icon-expand_more" viewBox="0 -960 960 960"><path d="M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z"/></symbol><symbol id="icon-image" viewBox="0 -960 960 960"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm56-97h489L578-473 446-302l-93-127-117 152Zm-56 97v-600 600Z"/></symbol></svg>
 
     <!-- 1. 極簡頂部列：僅留品牌識別與折疊選單 -->
     <header class="app-header flex-none flex justify-between items-center px-5 py-3 pt-[max(env(safe-area-inset-top),0.75rem)] bg-surface z-30">
@@ -41,26 +42,26 @@
         <!-- 次要功能全數折疊於此 -->
         <div class="relative flex items-center gap-1">
             <button type="button" id="search-toggle" aria-label="搜尋" onclick="toggleSearch()" class="header-icon-btn">
-                <span class="material-symbols-outlined text-[21px]">search</span>
+                <svg class="icon" width="21" height="21" aria-hidden="true"><use href="#icon-search"/></svg>
             </button>
             <button id="menu-trigger" aria-label="更多選項" onclick="toggleMoreMenu(event)" class="menu-trigger w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
-                <span class="material-symbols-outlined text-[20px]">more_horiz</span>
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-more_horiz"/></svg>
             </button>
             <div id="more-menu" class="hidden absolute right-0 mt-1.5 w-52 bg-surface-container-lowest rounded-2xl shadow-lg border border-outline-variant/30 py-1.5 z-50 text-sm">
                 <button onclick="openThemeManager()" class="w-full px-4 py-2.5 text-left hover:bg-surface-container flex items-center gap-2.5 text-on-surface">
-                    <span class="material-symbols-outlined text-[18px] text-on-surface-variant">folder</span> 分類管理
+                    <svg class="icon text-on-surface-variant" width="18" height="18" aria-hidden="true"><use href="#icon-folder"/></svg> 分類管理
                 </button>
                 <button onclick="enterOrganizeMode()" class="w-full px-4 py-2.5 text-left hover:bg-surface-container flex items-center gap-2.5 text-on-surface">
-                    <span class="material-symbols-outlined text-[18px] text-on-surface-variant">drag_indicator</span> 整理卡片
+                    <svg class="icon text-on-surface-variant" width="18" height="18" aria-hidden="true"><use href="#icon-drag_indicator"/></svg> 整理卡片
                 </button>
                 <button onclick="exportBackup()" class="w-full px-4 py-2.5 text-left hover:bg-surface-container flex items-center gap-2.5 text-on-surface">
-                    <span class="material-symbols-outlined text-[18px] text-on-surface-variant">download</span> <span id="export-label">匯出備份</span>
+                    <svg class="icon text-on-surface-variant" width="18" height="18" aria-hidden="true"><use href="#icon-download"/></svg> <span id="export-label">匯出備份</span>
                 </button>
                 <button onclick="document.getElementById('import-file-input').click()" class="w-full px-4 py-2.5 text-left hover:bg-surface-container flex items-center gap-2.5 text-on-surface">
-                    <span class="material-symbols-outlined text-[18px] text-on-surface-variant">upload</span> 匯入備份
+                    <svg class="icon text-on-surface-variant" width="18" height="18" aria-hidden="true"><use href="#icon-upload"/></svg> 匯入備份
                 </button>
                 <button onclick="cycleThemeMode()" class="w-full px-4 py-2.5 text-left hover:bg-surface-container flex items-center gap-2.5 text-on-surface">
-                    <span class="material-symbols-outlined text-[18px] text-on-surface-variant">dark_mode</span> <span id="theme-mode-label">外觀：跟隨系統</span>
+                    <svg class="icon text-on-surface-variant" width="18" height="18" aria-hidden="true"><use href="#icon-dark_mode"/></svg> <span id="theme-mode-label">外觀：跟隨系統</span>
                 </button>
                 <input type="file" id="import-file-input" accept="application/json,.json" class="hidden">
             </div>
@@ -87,7 +88,7 @@
                     class="flex-1 bg-transparent outline-none text-base text-on-surface placeholder:text-on-surface-variant/50 select-text"
                 />
                 <button type="button" onclick="pasteFromClipboard()" aria-label="從剪貼簿貼上" class="p-2 rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors flex items-center justify-center">
-                    <span class="material-symbols-outlined text-[20px]">content_paste</span>
+                    <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-content_paste"/></svg>
                 </button>
                 <button type="submit" id="quick-submit-btn" aria-label="儲存" class="hidden px-3.5 py-1.5 rounded-xl bg-primary text-on-primary text-sm font-medium hover:opacity-90 transition-opacity">
                     儲存
@@ -96,11 +97,11 @@
 
             <!-- 跨分類搜尋（預設折疊，右上放大鏡展開） -->
             <div class="search-bar" id="search-bar" style="display:none">
-                <span class="material-symbols-outlined" style="font-size:19px">search</span>
+                <svg class="icon" width="19" height="19" aria-hidden="true"><use href="#icon-search"/></svg>
                 <input id="search-input" type="search" autocomplete="off" aria-label="搜尋標題或內容" placeholder="搜尋標題或內容（跨分類）">
                 <span id="search-count" class="search-count"></span>
                 <button type="button" id="search-clear" aria-label="關閉搜尋" class="flex items-center">
-                    <span class="material-symbols-outlined" style="font-size:18px">close</span>
+                    <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-close"/></svg>
                 </button>
             </div>
 
@@ -117,7 +118,7 @@
 
     <!-- 明確的新增入口 -->
     <button type="button" id="fab-add" class="fab-add" onclick="openAddModal()" aria-label="新增內容">
-        <span class="material-symbols-outlined" style="font-size:20px">add</span>新增
+        <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-add"/></svg>新增
     </button>
 
     <!-- 輕量編輯 / 管理抽屜視窗 -->
@@ -277,7 +278,7 @@
                 `;
             }).join('') + `
                 <button type="button" class="tab-add-btn" onclick="openThemeManager(true)" aria-label="新增分類" title="新增分類">
-                    <span class="material-symbols-outlined" style="font-size:18px">add</span>
+                    <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"/></svg>
                 </button>`;
             // 長按分類 → 改名／刪除
             container.querySelectorAll('[data-theme-id]').forEach(btn => {
@@ -450,7 +451,7 @@
                 <div class="view-text">${escapeHTML(item.text || '')}</div>
                 <div>
                     <button type="button" class="sheet-quiet-btn" onclick="openEditCardModal('${themeId}', ${index})">
-                        <span class="material-symbols-outlined text-[18px]">edit</span>編輯
+                        <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-edit"/></svg>編輯
                     </button>
                 </div>
             `;
@@ -476,16 +477,16 @@
             if (entries.length === 0) {
                 container.innerHTML = searching ? `
                     <div class="empty-state">
-                        <span class="material-symbols-outlined" style="font-size:40px">search_off</span>
+                        <svg class="icon" width="40" height="40" aria-hidden="true"><use href="#icon-search_off"/></svg>
                         <div class="empty-title">找不到符合「${escapeHTML(searchQuery.trim())}」的內容</div>
                         <button type="button" class="empty-add-btn" onclick="toggleSearch(false)">清除搜尋</button>
                     </div>` : `
                     <div class="empty-state">
-                        <span class="material-symbols-outlined" style="font-size:40px">content_paste</span>
+                        <svg class="icon" width="40" height="40" aria-hidden="true"><use href="#icon-content_paste"/></svg>
                         <div class="empty-title">這個分類還沒有內容</div>
                         <div>按「＋ 新增」先填標題再貼上內容，<br>或用上方輸入框快速儲存。</div>
                         <button type="button" class="empty-add-btn" onclick="openAddModal()">
-                            <span class="material-symbols-outlined" style="font-size:18px">add</span>新增內容
+                            <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"/></svg>新增內容
                         </button>
                     </div>`;
                 return;
@@ -505,6 +506,21 @@
                 card.className = "clip-card group relative flex flex-col justify-between min-h-[7.5rem] cursor-pointer" +
                     (item.pinned ? " pinned-card" : "") + (isImage ? " image-card" : "");
 
+                const typeLabel = isImage ? '圖片' : (isUrl ? '連結' : '文字');
+                const typeClass = isImage ? 'image' : (isUrl ? 'url' : 'text');
+                const isLong = !isImage && item.text &&
+                    (item.text.length > 120 || item.text.split('\n').length > 4);
+                // 名稱旁：格式標籤（pill）＋編輯鉛筆
+                const headHTML = (titleHTML, faviconHTML = '') => `
+                    <div class="card-head">
+                        ${faviconHTML}
+                        <div class="card-title truncate">${titleHTML}</div>
+                        <span class="format-tag format-tag-${typeClass}">${typeLabel}</span>
+                        <button type="button" class="card-edit-btn" onclick="event.stopPropagation(); openEditCardModal('${themeId}', ${index})" aria-label="編輯標題與內容" title="編輯">
+                            <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-edit"/></svg>
+                        </button>
+                    </div>`;
+
                 let contentHTML = '';
                 if (isImage) {
                     contentHTML = `
@@ -512,40 +528,31 @@
                             <div class="card-img-wrap h-44 overflow-hidden bg-surface-container flex items-center justify-center">
                                 <img id="slot-img-${themeId}-${index}" data-image-id="${item.imageId}" src="" class="w-full h-full object-cover" alt="">
                             </div>
-                            ${item.title ? `<div class="card-title mt-3 truncate">${highlightHTML(item.title)}</div>` : ''}
+                            <div class="mt-2">${headHTML(item.title ? highlightHTML(item.title) : '')}</div>
                         </div>
                     `;
                 } else if (isUrl) {
                     let domain = '';
                     try { domain = new URL(item.text.trim()).hostname; } catch {}
                     contentHTML = `
-                        <div class="flex items-start justify-between gap-2">
-                            <img class="favicon-img" src="https://${escapeHTML(domain)}/favicon.ico" alt="" onerror="this.style.display='none'">
-                            <div class="min-w-0 flex-1">
-                                <div class="card-title truncate">${highlightHTML(item.title || domain)}</div>
-                                <div class="text-xs text-on-surface-variant truncate mt-1">${highlightHTML(item.text)}</div>
-                            </div>
-                            <a href="${escapeHTML(item.text.trim())}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" aria-label="開啟連結" class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container">
-                                <span class="material-symbols-outlined text-[18px]">north_east</span>
-                            </a>
+                        <div>
+                            ${headHTML(highlightHTML(item.title || domain),
+                                `<img class="favicon-img" src="https://${escapeHTML(domain)}/favicon.ico" alt="" onerror="this.style.display='none'">`)}
+                            <div class="text-xs text-on-surface-variant truncate mt-1">${highlightHTML(item.text)}</div>
                         </div>
                     `;
                 } else {
                     contentHTML = `
                         <div>
-                            ${item.title ? `<div class="card-title mb-1 truncate">${highlightHTML(item.title)}</div>` : ''}
-                            <p class="card-body-text line-clamp-4 whitespace-pre-wrap break-words">${highlightHTML(item.text)}</p>
+                            ${headHTML(item.title ? highlightHTML(item.title) : '')}
+                            <p class="card-body-text line-clamp-4 whitespace-pre-wrap break-words mt-1">${highlightHTML(item.text)}</p>
                         </div>
                     `;
                 }
 
-                const typeLabel = isImage ? '圖片' : (isUrl ? '連結' : '文字');
-                const isLong = !isImage && item.text &&
-                    (item.text.length > 120 || item.text.split('\n').length > 4);
                 const metaHTML = `
                     <div class="card-meta">
-                        <span class="type-badge">${typeLabel}</span>
-                        ${isLong ? `<span>· ${item.text.length} 字</span>` : ''}
+                        ${isLong ? `<span>${item.text.length} 字</span>` : ''}
                         ${searching ? `<span class="cat-badge">${escapeHTML(themesData[themeId]?.icon || '')} ${escapeHTML(themesData[themeId]?.name || '')}</span>` : ''}
                     </div>`;
 
@@ -553,31 +560,32 @@
                 const actionsHTML = organizeMode ? `
                     <div class="card-actions">
                         ${searching ? '' : `<button type="button" class="drag-handle" aria-label="拖曳排序" title="拖曳排序">
-                            <span class="material-symbols-outlined" style="font-size:19px">drag_indicator</span>
+                            <svg class="icon" width="19" height="19" aria-hidden="true"><use href="#icon-drag_indicator"/></svg>
                         </button>`}
                         <button type="button" onclick="event.stopPropagation(); togglePin('${themeId}', ${index})" aria-label="${item.pinned ? '取消置頂' : '置頂'}" title="${item.pinned ? '取消置頂' : '置頂'}" class="${item.pinned ? 'pin-active' : ''}">
-                            <span class="material-symbols-outlined" style="font-size:18px">push_pin</span>
+                            <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-push_pin"/></svg>
                         </button>
                         <button type="button" onclick="event.stopPropagation(); deleteCard('${themeId}', ${index})" aria-label="刪除" title="刪除">
-                            <span class="material-symbols-outlined" style="font-size:18px">delete</span>
+                            <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-delete"/></svg>
                         </button>
                     </div>
-                ` : `
+                ` : (isUrl ? `
                     <div class="card-actions">
-                        <button type="button" onclick="event.stopPropagation(); openEditCardModal('${themeId}', ${index})" aria-label="編輯標題與內容" title="編輯">
-                            <span class="material-symbols-outlined" style="font-size:18px">edit</span>
-                        </button>
+                        <a href="${escapeHTML(item.text.trim())}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" aria-label="開啟連結" title="開啟連結">
+                            <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-north_east"/></svg>
+                        </a>
                     </div>
-                `;
+                ` : '');
 
                 // 內容太長時，明確的「看全文」入口點進去讀完（點卡片本身是複製）
                 const viewFullHTML = (isLong && !organizeMode) ? `
                     <button type="button" class="view-full-btn" onclick="event.stopPropagation(); openViewModal('${themeId}', ${index})" aria-label="看全文">
-                        看全文<span class="material-symbols-outlined" style="font-size:16px">expand_more</span>
+                        看全文<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-expand_more"/></svg>
                     </button>` : '';
 
+                const showBottom = organizeMode || isLong || searching || isUrl;
                 card.innerHTML = contentHTML + viewFullHTML +
-                    `<div class="card-bottom">${metaHTML}${actionsHTML}</div>`;
+                    (showBottom ? `<div class="card-bottom">${metaHTML}${actionsHTML}</div>` : '');
 
                 // 0ms 單擊即複製（拖曳結束後的 click 要吞掉）
                 card.onclick = () => { if (!suppressCardClick && !organizeMode) copyCardContent(card, item); };
@@ -838,10 +846,10 @@
                 <div class="theme-chips" id="add-theme-chips" aria-label="選擇分類">${chips}</div>
                 <div class="flex items-center gap-2">
                     <button type="button" id="add-paste-btn" class="sheet-quiet-btn">
-                        <span class="material-symbols-outlined text-[18px]">content_paste</span>從剪貼簿貼上
+                        <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-content_paste"/></svg>從剪貼簿貼上
                     </button>
                     <button type="button" id="add-image-btn" class="sheet-quiet-btn">
-                        <span class="material-symbols-outlined text-[18px]">image</span>選圖片
+                        <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-image"/></svg>選圖片
                     </button>
                     <input type="file" id="add-image-input" accept="image/*" class="hidden">
                 </div>
@@ -1003,8 +1011,8 @@
                             <span class="text-xs text-on-surface-variant flex-none">${count} 筆</span>
                         </div>
                         <div class="flex items-center gap-1 flex-none">
-                            <button onclick="openCategoryEditor('${id}')" aria-label="改名" title="改名" class="p-1.5 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">edit</span></button>
-                            ${themeOrder.length > 1 ? `<button onclick="removeTheme('${id}')" aria-label="刪除分類" title="刪除分類" class="p-1.5 text-on-surface-variant hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>` : ''}
+                            <button onclick="openCategoryEditor('${id}')" aria-label="改名" title="改名" class="p-1.5 text-on-surface-variant hover:text-on-surface"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-edit"/></svg></button>
+                            ${themeOrder.length > 1 ? `<button onclick="removeTheme('${id}')" aria-label="刪除分類" title="刪除分類" class="p-1.5 text-on-surface-variant hover:text-error"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-delete"/></svg></button>` : ''}
                         </div>
                     </div>
                 `;
@@ -1013,7 +1021,7 @@
             box.innerHTML = `
                 <div class="flex justify-between items-center">
                     <span class="font-bold text-base">分類</span>
-                    <button onclick="closeModal()" aria-label="關閉" class="p-1 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">close</span></button>
+                    <button onclick="closeModal()" aria-label="關閉" class="p-1 text-on-surface-variant"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-close"/></svg></button>
                 </div>
                 <div class="max-h-60 overflow-y-auto">${rows}</div>
                 <form onsubmit="createNewTheme(event)" class="flex gap-2 pt-2">
@@ -1055,7 +1063,7 @@
             box.innerHTML = `
                 <div class="flex justify-between items-center">
                     <span class="font-bold text-base">編輯分類</span>
-                    <button onclick="closeModal()" aria-label="關閉" class="p-1 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">close</span></button>
+                    <button onclick="closeModal()" aria-label="關閉" class="p-1 text-on-surface-variant"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-close"/></svg></button>
                 </div>
                 <div class="flex gap-2">
                     <input id="edit-theme-icon" type="text" value="${escapeHTML(t.icon || '📂')}" aria-label="分類圖示" class="w-14 text-center px-2 py-2.5 rounded-xl bg-surface border border-outline-variant/50 text-sm">
