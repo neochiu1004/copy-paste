@@ -71,12 +71,7 @@
         </div>
     </header>
 
-    <!-- 2. 分類膠囊列 -->
-    <nav aria-label="分類切換" class="category-nav flex-none w-full px-5 py-2.5 bg-surface">
-        <div id="group-tabs-container" class="flex overflow-x-auto hide-scrollbar gap-2 items-center"></div>
-    </nav>
-
-    <!-- 3. 主工作區：首屏唯一主動作（輸入/貼上） + 內容網格 -->
+    <!-- 2. 主工作區：首屏唯一主動作（輸入/貼上） + 分類方塊磚 -->
     <main class="flex-1 overflow-y-auto px-5 py-5 bg-surface" id="main-scroll-area">
         <div class="max-w-5xl mx-auto flex flex-col gap-6">
             
@@ -114,8 +109,11 @@
                 <button type="button" onclick="exitOrganizeMode()">完成</button>
             </div>
 
-            <!-- 剪貼卡片網格 -->
-            <div id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" style="padding-bottom:6.5rem"></div>
+            <!-- 分類方塊磚（2 欄，點磚 Motion 展開卡片） -->
+            <div id="tile-grid" class="tile-grid" aria-label="分類" style="padding-bottom:6.5rem"></div>
+
+            <!-- 搜尋結果網格（搜尋時顯示，磚區隱藏） -->
+            <div id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" style="display:none;padding-bottom:6.5rem"></div>
         </div>
     </main>
 
@@ -194,6 +192,8 @@
         let clipboardData = {};
         let themeOrder = [];
         let currentThemeId = null;
+        let openThemeId = null; // 目前展開的分類磚（null = 全收合）
+        let closingTileKey = null; // 收合動畫中的磚，renderCards 不清其卡片
         let lastDeletedState = null;
         let searchQuery = '';
         let lastUndoAction = null;
@@ -244,6 +244,11 @@
 
             const last = localStorage.getItem('pwa_last_theme');
             currentThemeId = (last && themesData[last]) ? last : themeOrder[0];
+            // 展開狀態持久化：'none' = 全收合；未存過（首次）預設展開目前分類
+            const savedOpen = localStorage.getItem('clipflow_open_theme');
+            openThemeId = savedOpen === null ? currentThemeId
+                : (savedOpen !== 'none' && themesData[savedOpen]) ? savedOpen : null;
+            if (openThemeId) currentThemeId = openThemeId;
             renderAll();
         }
 
@@ -252,6 +257,7 @@
             localStorage.setItem('pwa_clipboard_data', JSON.stringify(clipboardData));
             localStorage.setItem('pwa_theme_order', JSON.stringify(themeOrder));
             localStorage.setItem('pwa_last_theme', currentThemeId);
+            localStorage.setItem('clipflow_open_theme', openThemeId || 'none');
         }
 
         // ==========================================
@@ -262,36 +268,132 @@
             renderCards();
         }
 
+        // 分類方塊磚：2 欄 grid，點磚展開（全寬＋卡片）、再點標題列收合
         function renderTabs() {
-            const container = document.getElementById('group-tabs-container');
+            const container = document.getElementById('tile-grid');
             container.innerHTML = themeOrder.map(key => {
                 const t = themesData[key];
-                const active = key === currentThemeId && !searchQuery;
+                const open = key === openThemeId;
+                const count = (clipboardData[key] || []).length;
                 return `
-                    <button
-                        onclick="switchTheme('${key}')"
-                        oncontextmenu="event.preventDefault(); openCategoryEditor('${key}')"
-                        data-theme-id="${key}"
-                        title="長按可改名／刪除分類"
-                        class="flex-none px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors flex items-center gap-1.5 ${
-                            active ? 'bg-on-surface text-surface' : 'text-on-surface-variant hover:bg-surface-container'
-                        }">
-                        <span>${escapeHTML(t.icon || '')} ${escapeHTML(t.name)}</span><span class="tab-count num-flow" data-count="${(clipboardData[key]||[]).length}">${(clipboardData[key]||[]).length}</span>
-                    </button>
+                    <section class="cat-tile${open ? ' open' : ''}" data-tile-id="${key}">
+                        <button type="button" class="tile-head"
+                            onclick="toggleTile('${key}')"
+                            oncontextmenu="event.preventDefault(); openCategoryEditor('${key}')"
+                            data-theme-id="${key}"
+                            aria-expanded="${open}"
+                            title="點按展開／收合，長按可改名／刪除分類">
+                            <span class="tile-icon">${escapeHTML(t.icon || '')}</span>
+                            <span class="tile-name">${escapeHTML(t.name)}</span>
+                            <span class="tile-count tab-count num-flow" data-count="${count}">${count} 筆</span>
+                            <svg class="icon tile-chevron" width="20" height="20" aria-hidden="true"><use href="#icon-expand_more"/></svg>
+                        </button>
+                        <div class="tile-body"><div class="tile-body-inner">
+                            <div class="tile-cards" data-tile-cards="${key}"></div>
+                        </div></div>
+                    </section>
                 `;
             }).join('') + `
-                <button type="button" class="tab-add-btn" onclick="openThemeManager(true)" aria-label="新增分類" title="新增分類">
-                    <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-add"/></svg>
+                <button type="button" class="cat-tile tile-add" data-tile-add="1" onclick="openThemeManager(true)" aria-label="新增分類" title="新增分類">
+                    <svg class="icon" width="26" height="26" aria-hidden="true"><use href="#icon-add"/></svg>
+                    <span>新增分類</span>
                 </button>`;
-            // 長按分類 → 改名／刪除
+            // 長按分類磚 → 改名／刪除（並吞掉放開後的 click，避免同時展開）
             container.querySelectorAll('[data-theme-id]').forEach(btn => {
                 let timer = null;
                 btn.addEventListener('pointerdown', () => {
-                    timer = setTimeout(() => openCategoryEditor(btn.dataset.themeId), 600);
+                    timer = setTimeout(() => {
+                        btn.dataset.longPressed = '1';
+                        openCategoryEditor(btn.dataset.themeId);
+                    }, 600);
                 });
                 ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev =>
                     btn.addEventListener(ev, () => clearTimeout(timer)));
             });
+        }
+
+        const prefersReducedMotion = () =>
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Motion FLIP：磚位置／寬度變化時，鄰磚彈開讓位（380ms spring）
+        function flipTiles(oldRects) {
+            if (prefersReducedMotion()) return;
+            document.querySelectorAll('#tile-grid [data-tile-id], #tile-grid [data-tile-add]')
+                .forEach(el => {
+                    const id = el.dataset.tileId || '__add';
+                    const old = oldRects.get(id);
+                    if (!old) return;
+                    const now = el.getBoundingClientRect();
+                    const dx = old.left - now.left, dy = old.top - now.top;
+                    const sx = now.width ? old.width / now.width : 1;
+                    if (!dx && !dy && Math.abs(sx - 1) < 0.01) return;
+                    el.style.transformOrigin = 'left top';
+                    el.animate([
+                        { transform: `translate(${dx}px, ${dy}px) scaleX(${sx})` },
+                        { transform: 'none' }
+                    ], { duration: 380, easing: 'cubic-bezier(.34,1.3,.64,1)' });
+                });
+        }
+
+        function captureTileRects() {
+            const map = new Map();
+            document.querySelectorAll('#tile-grid [data-tile-id], #tile-grid [data-tile-add]')
+                .forEach(el => map.set(el.dataset.tileId || '__add', el.getBoundingClientRect()));
+            return map;
+        }
+
+        // 收合後等高度形變結束再清卡片，避免收合中內容瞬間消失
+        function scheduleTileClear(key) {
+            const tile = document.querySelector(`#tile-grid [data-tile-id="${key}"]`);
+            if (!tile) return;
+            clearTimeout(tile._clearTimer);
+            tile._clearTimer = setTimeout(() => {
+                if (openThemeId !== key) {
+                    const box = tile.querySelector('.tile-cards');
+                    if (box) box.innerHTML = '';
+                }
+            }, 420);
+        }
+
+        function toggleTile(key) {
+            const head = document.querySelector(`#tile-grid [data-theme-id="${key}"]`);
+            if (head?.dataset.longPressed) { delete head.dataset.longPressed; return; }
+            if (organizeMode) exitOrganizeMode();
+            if (searchQuery) { searchQuery = ''; const i = document.getElementById('search-input'); if (i) i.value = ''; }
+            const oldRects = captureTileRects();
+            const prevOpen = openThemeId;
+            if (prevOpen === key) {
+                // 再點已展開磚 → 收合（全收合，快速輸入仍存入此分類）
+                openThemeId = null;
+                currentThemeId = key;
+                saveData();
+                const tile = document.querySelector(`#tile-grid [data-tile-id="${key}"]`);
+                tile?.classList.remove('open');
+                head?.setAttribute('aria-expanded', 'false');
+                scheduleTileClear(key);
+            } else {
+                openThemeId = key;
+                currentThemeId = key;
+                saveData();
+                if (prevOpen) {
+                    const prevTile = document.querySelector(`#tile-grid [data-tile-id="${prevOpen}"]`);
+                    prevTile?.classList.remove('open');
+                    prevTile?.querySelector('.tile-head')?.setAttribute('aria-expanded', 'false');
+                    scheduleTileClear(prevOpen);
+                }
+                // 先把卡片填進磚內（body 仍 0fr），下一幀加 open 觸發高度形變
+                closingTileKey = prevOpen;
+                renderCards();
+                closingTileKey = null;
+                const tile = document.querySelector(`#tile-grid [data-tile-id="${key}"]`);
+                if (tile) {
+                    clearTimeout(tile._clearTimer);
+                    void tile.offsetHeight;
+                    tile.classList.add('open');
+                    head?.setAttribute('aria-expanded', 'true');
+                }
+            }
+            flipTiles(oldRects);
         }
 
         // 目前要顯示的卡片清單：搜尋時跨分類，否則目前分類；置頂永遠在前
@@ -349,6 +451,7 @@
             const input = document.getElementById('search-input');
             if (input) input.value = '';
             currentThemeId = dup.themeId;
+            openThemeId = dup.themeId;
             saveData();
             renderAll();
             const name = themesData[dup.themeId]?.name || '';
@@ -406,7 +509,7 @@
                     card.style.transform = `translate(${dx}px, ${dy}px) scale(1.03)`;
                     card.style.zIndex = '40';
                     card.style.position = 'relative';
-                    const cards = [...document.querySelectorAll('#grid-container [data-visible-index]')];
+                    const cards = [...card.parentElement.querySelectorAll('[data-visible-index]')];
                     if (!card._slotRects) card._slotRects = cards.map(c => c.getBoundingClientRect());
                     target = visibleIndex;
                     for (const c of cards) {
@@ -437,7 +540,7 @@
                     card.style.transform = ''; card.style.zIndex = '';
                     card.style.opacity = ''; card.style.position = '';
                     card.classList.remove('dragging-card'); card._slotRects = null;
-                    document.querySelectorAll('#grid-container .dnd-shift').forEach(c => {
+                    card.parentElement.querySelectorAll('.dnd-shift').forEach(c => {
                         c.style.transform = ''; c.classList.remove('dnd-shift');
                     });
                     if (dragging) {
@@ -485,12 +588,35 @@
         }
 
         async function renderCards() {
-            const container = document.getElementById('grid-container');
-            const entries = visibleEntries();
             const searching = !!searchQuery.trim();
+            const tileGrid = document.getElementById('tile-grid');
+            const grid = document.getElementById('grid-container');
+            // 搜尋 → 隱藏磚區、卡片進搜尋網格；否則 → 卡片進展開磚內
+            tileGrid.style.display = searching ? 'none' : 'grid';
+            grid.style.display = searching ? 'grid' : 'none';
+            let container = null;
+            if (searching) {
+                container = grid;
+            } else {
+                grid.innerHTML = '';
+                document.querySelectorAll('#tile-grid .tile-cards').forEach(box => {
+                    if (box.dataset.tileCards !== openThemeId &&
+                        box.dataset.tileCards !== closingTileKey) box.innerHTML = '';
+                });
+                if (openThemeId) {
+                    container = document.querySelector(
+                        `#tile-grid [data-tile-cards="${openThemeId}"]`);
+                }
+            }
+            const countEl = document.getElementById('search-count');
+            if (!container) { // 全收合：只顯示方塊磚
+                if (countEl) { countEl.textContent = ''; countEl.dataset.val = ''; }
+                return;
+            }
+            const entries = visibleEntries();
             // Motion FLIP：記錄舊位置，重排後平滑讓位
             const flipOld = new Map();
-            container.querySelectorAll('[data-card-theme]').forEach(c => {
+            document.querySelectorAll('[data-card-theme]').forEach(c => {
                 flipOld.set(c.dataset.cardTheme + ':' + c.dataset.cardIndex, c.getBoundingClientRect());
             });
             container.innerHTML = '';
@@ -763,8 +889,9 @@
             if (dup) { revealDuplicate(dup); return false; }
             if (!clipboardData[currentThemeId]) clipboardData[currentThemeId] = [];
             clipboardData[currentThemeId].unshift(newItem);
+            openThemeId = currentThemeId; // 全收合時自動展開，讓新卡片看得見
             saveData();
-            renderCards();
+            renderAll();
             showToast('已加入');
             return true;
         }
@@ -774,8 +901,10 @@
             await saveImageBlob(imgId, blob);
             if (!clipboardData[themeId]) clipboardData[themeId] = [];
             clipboardData[themeId].unshift({ title, text: '', type: 'image', imageId: imgId });
+            currentThemeId = themeId;
+            openThemeId = themeId;
             saveData();
-            renderCards();
+            renderAll();
             showToast('已加入圖片');
         }
 
@@ -807,7 +936,7 @@
             const [removed] = list.splice(index, 1);
             lastDeletedState = { themeId, index, item: removed };
             saveData();
-            renderCards();
+            renderAll();
             showToast('已移除', true);
         }
 
@@ -817,7 +946,7 @@
             if (clipboardData[themeId]) {
                 clipboardData[themeId].splice(index, 0, item);
                 saveData();
-                renderCards();
+                renderAll();
             }
             lastDeletedState = null;
             document.getElementById('toast').classList.add('hidden');
@@ -1014,6 +1143,7 @@
                     type: isValidURL(text) ? 'url' : 'text'
                 });
                 currentThemeId = themeId;
+                openThemeId = themeId;
                 saveData();
                 renderAll();
                 closeModal();
@@ -1124,6 +1254,7 @@
             clipboardData[id] = [];
             themeOrder.push(id);
             currentThemeId = id;
+            openThemeId = id;
             searchQuery = '';
             const input = document.getElementById('search-input');
             if (input) input.value = '';
@@ -1191,11 +1322,12 @@
             `;
             document.getElementById('confirm-remove-theme').onclick = () => {
                 const snapshot = JSON.parse(JSON.stringify(
-                    { themesData, clipboardData, themeOrder, currentThemeId }));
+                    { themesData, clipboardData, themeOrder, currentThemeId, openThemeId }));
                 delete themesData[id];
                 delete clipboardData[id];
                 themeOrder = themeOrder.filter(k => k !== id);
                 if (currentThemeId === id) currentThemeId = themeOrder[0];
+                if (openThemeId === id) openThemeId = currentThemeId;
                 saveData();
                 renderAll();
                 closeModal();
@@ -1204,6 +1336,7 @@
                     clipboardData = snapshot.clipboardData;
                     themeOrder = snapshot.themeOrder;
                     currentThemeId = snapshot.currentThemeId;
+                    openThemeId = snapshot.openThemeId;
                     saveData();
                     renderAll();
                     showToast('已復原分類');
@@ -1231,11 +1364,12 @@
         function enterOrganizeMode() {
             closeAllOverlays();
             if (searchQuery) toggleSearch(false);
+            if (!openThemeId) { openThemeId = currentThemeId; saveData(); }
             organizeMode = true;
             document.getElementById('organize-bar').style.display = 'flex';
             document.getElementById('fab-add').style.display = 'none';
-            document.getElementById('grid-container').classList.add('organizing');
-            renderCards();
+            document.getElementById('tile-grid').classList.add('organizing');
+            renderAll();
         }
 
         function exitOrganizeMode() {
@@ -1243,8 +1377,8 @@
             organizeMode = false;
             document.getElementById('organize-bar').style.display = 'none';
             document.getElementById('fab-add').style.display = '';
-            document.getElementById('grid-container').classList.remove('organizing');
-            renderCards();
+            document.getElementById('tile-grid').classList.remove('organizing');
+            renderAll();
         }
 
         function clearSearch() {
@@ -1254,15 +1388,7 @@
             renderAll();
         }
 
-        function switchTheme(key) {
-            if (organizeMode) exitOrganizeMode();
-            searchQuery = '';
-            const input = document.getElementById('search-input');
-            if (input) input.value = '';
-            currentThemeId = key;
-            saveData();
-            renderAll();
-        }
+        function switchTheme(key) { toggleTile(key); }
 
         // ==========================================
         // 6. 備份與工具函式
@@ -1311,6 +1437,7 @@
                 themeOrder = themeOrder.filter(id => themesData[id]);
                 if (themeOrder.length === 0) throw new Error('empty');
                 currentThemeId = themeOrder[0];
+                openThemeId = currentThemeId;
                 added = Object.values(clipboardData).reduce((n, l) => n + (l?.length || 0), 0);
             } else {
                 const order = (data.order || Object.keys(data.themes)).filter(id => data.themes[id]);
@@ -1344,6 +1471,7 @@
                     }
                 }
             }
+            if (openThemeId && !themesData[openThemeId]) openThemeId = currentThemeId;
             searchQuery = '';
             const input = document.getElementById('search-input');
             if (input) input.value = '';
