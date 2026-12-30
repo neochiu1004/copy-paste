@@ -193,3 +193,57 @@ html.dark .fab-add { box-shadow: 0 8px 26px rgba(0,122,255,.5); }
 .card-edit-btn { flex: none; display: inline-flex; align-items: center; justify-content: center;
   width: 1.75rem; height: 1.75rem; border-radius: .5rem; color: var(--muted); }
 .card-edit-btn:hover { color: var(--accent); background: var(--accent-soft); }
+
+/* ===== UI 動效全套（Motion/dnd/NumberFlow/Liquid Glass/Animate UI/React Bits/Magic UI/Bézier） ===== */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-sheet:cubic-bezier(.32,.72,.24,1);
+  --glass-bg:rgba(255,255,255,.62); --glass-border:rgba(255,255,255,.65);
+}
+html.dark{--glass-bg:rgba(28,28,30,.58);--glass-border:rgba(255,255,255,.14)}
+/* Bézier 全站統一 */
+.clip-card,.fab-add,.header-icon-btn,.card-actions button,.theme-chip,.tab-add-btn,.empty-add-btn,button{transition-timing-function:var(--ease-out)}
+/* Liquid Glass */
+.app-header,.category-nav{background:var(--glass-bg)!important;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-border)}
+.quick-add,.search-bar,.organize-bar{background:var(--glass-bg)!important;backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);border:1px solid var(--glass-border)!important;box-shadow:inset 0 1px 0 var(--glass-border),0 4px 18px rgba(0,0,0,.06)}
+#modal-content{background:var(--glass-bg)!important;backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);border:1px solid var(--glass-border);animation:sheetUp .42s var(--ease-spring)}
+.fab-add{background:linear-gradient(135deg,rgba(0,122,255,.92),rgba(0,90,220,.88));backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px rgba(0,122,255,.42)}
+#more-menu{background:var(--glass-bg)!important;backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid var(--glass-border)!important;animation:menuPop .32s var(--ease-spring);transform-origin:top right}
+@keyframes menuPop{from{opacity:0;transform:scale(.92) translateY(-6px)}to{opacity:1;transform:none}}
+html.no-glass .app-header,html.no-glass .category-nav,html.no-glass .quick-add,html.no-glass .search-bar,html.no-glass .organize-bar,html.no-glass #modal-content,html.no-glass #more-menu{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)!important}
+html.no-glass .app-header,html.no-glass .category-nav{background:var(--bg)!important}
+/* Magic UI 交錯入場 + 邊框流光 */
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.clip-card{animation:cardIn .5s var(--ease-out) both;animation-delay:calc(var(--i,0)*45ms)}
+.clip-card:hover,.clip-card:focus-visible{border-color:rgba(0,122,255,.45)!important;box-shadow:0 6px 22px rgba(0,122,255,.14),inset 0 1px 0 var(--glass-border)}
+/* Motion FLIP */
+.flip-invert{transition:none!important;animation:none!important}
+.flip-play{transition:transform .45s var(--ease-out)!important;animation:none!important}
+/* dnd kit */
+.organizing .clip-card{animation:none}
+.dnd-shift{transition:transform .28s var(--ease-out)!important}
+.dragging-card{box-shadow:0 18px 40px rgba(0,0,0,.22)!important;opacity:.96;cursor:grabbing}
+/* NumberFlow */
+.num-flow,.search-count{font-variant-numeric:tabular-nums}
+.tab-count{font-size:.72rem;font-weight:700;opacity:.55;font-variant-numeric:tabular-nums}
+@keyframes numRoll{0%{transform:translateY(40%);opacity:.2}100%{transform:none;opacity:1}}
+.num-roll{display:inline-block;animation:numRoll .42s var(--ease-out)}
+/* Animate UI 回彈 */
+button:active,.theme-chip:active,.empty-add-btn:active{transform:scale(.94);transition:transform .18s var(--ease-spring)}
+.fab-add:active{transform:scale(.93)}
+.clip-card:active{transform:scale(.985);transition:transform .2s var(--ease-spring)}
+.clip-card.copied::after{animation:copiedPop .9s var(--ease-spring) forwards}
+@keyframes copiedPop{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.18)}55%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.9)}}
+/* React Bits 逐字 + 背景微動態 */
+.brand-char{display:inline-block;animation:charIn .55s var(--ease-spring) both;animation-delay:calc(var(--i)*40ms)}
+@keyframes charIn{from{opacity:0;transform:translateY(10px) rotate(4deg)}to{opacity:1;transform:none}}
+.empty-state .empty-title{animation:cardIn .6s var(--ease-out) both}
+body::before{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;background:radial-gradient(420px 300px at 15% 0%,rgba(0,122,255,.07),transparent 70%),radial-gradient(420px 300px at 90% 100%,rgba(124,58,237,.06),transparent 70%);animation:ambientDrift 14s ease-in-out infinite alternate}
+@keyframes ambientDrift{from{transform:translate(0,0)}to{transform:translate(2.5%,1.5%)}}
+header,nav,main{position:relative;z-index:1}
+/* toast / 搜尋展開 */
+#toast{animation:toastIn .38s var(--ease-spring)}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,16px) scale(.94)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.search-bar{animation:cardIn .38s var(--ease-out)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

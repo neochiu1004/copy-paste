@@ -35,7 +35,7 @@
     <header class="app-header flex-none flex justify-between items-center px-5 py-3 pt-[max(env(safe-area-inset-top),0.75rem)] bg-surface z-30">
         <div class="flex items-center gap-2.5">
             <span class="brand-mark" aria-hidden="true"></span>
-            <span class="text-lg font-bold tracking-tight text-on-surface">ClipFlow</span>
+            <span id="brand-title" class="text-lg font-bold tracking-tight text-on-surface">ClipFlow</span>
             <span id="offline-dot" title="離線" class="hidden w-2 h-2 rounded-full bg-amber-500"></span>
         </div>
 
@@ -62,6 +62,9 @@
                 </button>
                 <button onclick="cycleThemeMode()" class="w-full px-4 py-2.5 text-left hover:bg-surface-container flex items-center gap-2.5 text-on-surface">
                     <svg class="icon text-on-surface-variant" width="18" height="18" aria-hidden="true"><use href="#icon-dark_mode"/></svg> <span id="theme-mode-label">外觀：跟隨系統</span>
+                </button>
+                <button onclick="toggleGlass()" class="w-full px-4 py-2.5 text-left hover:bg-surface-container flex items-center gap-2.5 text-on-surface">
+                    <svg class="icon text-on-surface-variant" width="18" height="18" aria-hidden="true"><use href="#icon-image"/></svg> <span id="glass-label">玻璃效果：開</span>
                 </button>
                 <input type="file" id="import-file-input" accept="application/json,.json" class="hidden">
             </div>
@@ -273,7 +276,7 @@
                         class="flex-none px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors flex items-center gap-1.5 ${
                             active ? 'bg-on-surface text-surface' : 'text-on-surface-variant hover:bg-surface-container'
                         }">
-                        <span>${escapeHTML(t.icon || '')} ${escapeHTML(t.name)}</span>
+                        <span>${escapeHTML(t.icon || '')} ${escapeHTML(t.name)}</span><span class="tab-count num-flow" data-count="${(clipboardData[key]||[]).length}">${(clipboardData[key]||[]).length}</span>
                     </button>
                 `;
             }).join('') + `
@@ -399,21 +402,33 @@
                     const dx = ev.clientX - startX, dy = ev.clientY - startY;
                     if (!dragging && Math.hypot(dx, dy) < 6) return;
                     dragging = true;
-                    card.style.transform = `translate(${dx}px, ${dy}px)`;
+                    card.classList.add('dragging-card');
+                    card.style.transform = `translate(${dx}px, ${dy}px) scale(1.03)`;
                     card.style.zIndex = '40';
-                    card.style.opacity = '.92';
                     card.style.position = 'relative';
                     const cards = [...document.querySelectorAll('#grid-container [data-visible-index]')];
+                    if (!card._slotRects) card._slotRects = cards.map(c => c.getBoundingClientRect());
                     target = visibleIndex;
                     for (const c of cards) {
                         const vi = Number(c.dataset.visibleIndex);
                         if (vi === visibleIndex) continue;
-                        const r = c.getBoundingClientRect();
+                        const r = card._slotRects[vi];
                         const after = ev.clientY > r.bottom ||
                             (ev.clientY >= r.top && ev.clientY <= r.bottom && ev.clientX > r.left + r.width / 2);
                         if (after) target = Math.max(target, vi);
                         else if (ev.clientY < r.top) target = Math.min(target, vi);
                     }
+                    // dnd kit：相鄰卡提前讓位到前/後一格
+                    cards.forEach(c => {
+                        const vi = Number(c.dataset.visibleIndex);
+                        if (vi === visibleIndex) return;
+                        let dest = null;
+                        if (target > visibleIndex && vi > visibleIndex && vi <= target) dest = card._slotRects[vi - 1];
+                        if (target < visibleIndex && vi < visibleIndex && vi >= target) dest = card._slotRects[vi + 1];
+                        c.classList.add('dnd-shift');
+                        c.style.transform = dest
+                            ? `translate(${dest.left - card._slotRects[vi].left}px, ${dest.top - card._slotRects[vi].top}px)` : '';
+                    });
                 };
                 const onUp = () => {
                     handle.removeEventListener('pointermove', onMove);
@@ -421,6 +436,10 @@
                     handle.removeEventListener('pointercancel', onUp);
                     card.style.transform = ''; card.style.zIndex = '';
                     card.style.opacity = ''; card.style.position = '';
+                    card.classList.remove('dragging-card'); card._slotRects = null;
+                    document.querySelectorAll('#grid-container .dnd-shift').forEach(c => {
+                        c.style.transform = ''; c.classList.remove('dnd-shift');
+                    });
                     if (dragging) {
                         suppressCardClick = true;
                         setTimeout(() => { suppressCardClick = false; }, 350);
@@ -469,10 +488,18 @@
             const container = document.getElementById('grid-container');
             const entries = visibleEntries();
             const searching = !!searchQuery.trim();
+            // Motion FLIP：記錄舊位置，重排後平滑讓位
+            const flipOld = new Map();
+            container.querySelectorAll('[data-card-theme]').forEach(c => {
+                flipOld.set(c.dataset.cardTheme + ':' + c.dataset.cardIndex, c.getBoundingClientRect());
+            });
             container.innerHTML = '';
 
             const count = document.getElementById('search-count');
-            if (count) count.textContent = searching ? `${entries.length} 筆` : '';
+            if (count) {
+                if (searching) animateCount(count, entries.length, ' 筆');
+                else { count.textContent = ''; count.dataset.val = ''; }
+            }
 
             if (entries.length === 0) {
                 container.innerHTML = searching ? `
@@ -611,10 +638,60 @@
                 attachSwipeDelete(card, themeId, index);
                 const handle = card.querySelector('.drag-handle');
                 if (handle) attachDragHandle(handle, card, themeId, visibleIndex);
+                card.style.setProperty('--i', Math.min(visibleIndex, 12));
                 container.appendChild(card);
 
                 if (isImage && item.imageId) loadSlotImage(item.imageId, themeId, index);
             });
+            // FLIP play
+            if (flipOld.size) {
+                container.querySelectorAll('[data-card-theme]').forEach(c => {
+                    const old = flipOld.get(c.dataset.cardTheme + ':' + c.dataset.cardIndex);
+                    if (!old) return;
+                    const now = c.getBoundingClientRect();
+                    const dx = old.left - now.left, dy = old.top - now.top;
+                    if (dx || dy) {
+                        c.classList.add('flip-invert');
+                        c.style.transform = `translate(${dx}px, ${dy}px)`;
+                        requestAnimationFrame(() => {
+                            c.classList.remove('flip-invert');
+                            c.classList.add('flip-play');
+                            c.style.transform = '';
+                            setTimeout(() => c.classList.remove('flip-play'), 480);
+                        });
+                    }
+                });
+            }
+        }
+
+        // NumberFlow：數字逐位滾動到真值
+        function animateCount(el, val, suffix = '') {
+            const from = Number(el.dataset.val || 0);
+            el.dataset.val = val;
+            if (from === val) { el.textContent = val + suffix; return; }
+            const t0 = performance.now(), dur = 420;
+            const step = (t) => {
+                const k = Math.min(1, (t - t0) / dur);
+                const e = 1 - Math.pow(1 - k, 3);
+                el.textContent = Math.round(from + (val - from) * e) + suffix;
+                if (k < 1) requestAnimationFrame(step);
+                else el.textContent = val + suffix;
+            };
+            el.classList.remove('num-roll'); void el.offsetWidth; el.classList.add('num-roll');
+            requestAnimationFrame(step);
+        }
+
+        // Liquid Glass 降級開關
+        function applyGlass() {
+            const off = localStorage.getItem('clipflow_glass') === 'off';
+            document.documentElement.classList.toggle('no-glass', off);
+            const l = document.getElementById('glass-label');
+            if (l) l.textContent = '玻璃效果：' + (off ? '關' : '開');
+        }
+        function toggleGlass() {
+            const off = localStorage.getItem('clipflow_glass') === 'off';
+            localStorage.setItem('clipflow_glass', off ? 'on' : 'off');
+            applyGlass();
         }
 
         async function loadSlotImage(imageId, themeId, index) {
@@ -1388,6 +1465,11 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             initData();
+            applyGlass();
+            // React Bits：標題逐字入場
+            const bt = document.getElementById('brand-title');
+            if (bt) bt.innerHTML = [...bt.textContent].map((ch, i) =>
+                `<span class="brand-char" style="--i:${i}">${ch}</span>`).join('');
             applyThemeMode(localStorage.getItem('clipflow_theme_mode') || 'system');
             updateExportLabel();
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
